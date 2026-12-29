@@ -1,6 +1,6 @@
 # #233 結合各種輸入元件 & 顯示 alert｜AquaLab 水族造景實驗室：一座會動的魚缸與生態平衡挑戰
 
-> 同一個題目第三次重做：拿掉價錢與卡片，改用 Canvas 畫一座會游魚、會冒泡的魚缸，讓 SwiftUI 12 種與 UIKit 11 種輸入元件都有非它不可的位置。
+> 沒有價錢、沒有卡片：用 SwiftUI Canvas 畫一座會游魚、會冒泡的魚缸，讓 SwiftUI 12 種與 UIKit 11 種輸入元件都有非它不可的位置。
 
 標籤：SwiftUI、iOS、UIKit、App Development、Programming
 
@@ -8,9 +8,9 @@
 
 這篇是「彼得潘的 999 道 SwiftUI / UIKit / Flutter / Jetpack Compose App 謎題」#233 的作品紀錄。題目要求很直接：用 SwiftUI / UIKit / Flutter 做一個結合各種輸入元件和顯示 alert 的 App，**使用的輸入元件愈多愈好**。原文列出的 SwiftUI 元件有 12 個：TextField、Slider、Toggle、Picker、DatePicker、MultiDatePicker、Stepper、TextEditor、contextMenu、alert、PhotoPicker、ColorPicker；UIKit 元件有 11 個：UIButton、UITextField、UISlider、UISwitch、UISegmentedControl、UIDatePicker、UITextView、UIStepper、UIAlertController、Pull Down Button、Pop Up Button。
 
-同一個題目我做了三次。前兩次是手搖飲點餐和派對邀請卡，看似不同主題，骨架其實一樣：選規格 → 即時預覽 → 算錢 → 送出。於是我問自己：如果拿掉價錢、拿掉卡片，還剩下什麼？
+這個 App 沒有價錢、也沒有卡片。它用 SwiftUI Canvas 畫一座真的會游魚、會冒泡的魚缸，把水溫、燈光、設備與魚隻數量變成三條會即時跳動的生態指標；三條都過 70 分才能開缸，開缸之後還能餵魚、換水，把成品收藏進「我的水族館」。
 
-答案是 **AquaLab 水族造景實驗室**：一座真的會動的魚缸、三條會隨輸入跳動的生態指標、一個「三條都過 70 分才能開缸」的小挑戰，以及開缸之後可以餵魚、換水的互動。程式碼放在 GitHub：[wcrae122/AquaLab](https://github.com/wcrae122/AquaLab)。
+這就是 **AquaLab 水族造景實驗室**：一座會動的魚缸、一個「三條都過 70 分才能開缸」的小挑戰，以及開缸之後的餵食與換水互動。它同時是 #233 的答案：SwiftUI 分頁用滿 12 種輸入元件，第二個分頁「快速開缸」用純 UIKit 寫成、用滿 11 種。程式碼放在 GitHub：[github.com/wcrae122/AquaLab](https://github.com/wcrae122/AquaLab)。
 
 ![三種造景主題：自然草原（中型缸、孔雀魚 8 尾，87 分 ★★☆）、日式枯山水（大型缸、金魚 3 尾，91 分 ★★★）、霓虹礁岩（中型缸、小丑魚 6 尾，86 分 ★★☆）。](medium/fig1.jpg)
 
@@ -133,7 +133,7 @@
 
 ### 3. 介面只留標題、數值與狀態
 
-第一版畫面塞滿了「（Pop Up Button）」「（UISlider）」與一行行說明文字，看起來像教學文件而不是 App。後來我把主畫面的元件名稱、括號註解與解釋小字全部拿掉，只留標題、數值、狀態與圖示；完整對照表移到右上角獨立的「輸入元件一覽」sheet。少了那些字，魚缸才是主角，也才像一個真的可以玩的東西。
+主畫面只顯示標題、數值、狀態與圖示：不標元件名稱、不加括號註解、也不放解釋小字，魚缸與數字才是主角。完整對照表放在右上角獨立的「輸入元件一覽」sheet，想知道「哪個元件放在哪裡」再打開就好。這樣的畫面讀起來像一個真的可以玩的 App，而不是一份教學文件。
 
 ### 4. 素材全部程式原創，只有音效是 CC0
 
@@ -141,6 +141,6 @@
 
 ## 小結
 
-同一個題目做了三次，最大的收穫是：題目要的是「把輸入元件用得有道理」，而不是「把元件塞滿」。當每個元件都有一個非它不可的位置——ColorPicker 調 LED、PhotoPicker 貼背景、MultiDatePicker 排換水日、Stepper 加魚直到魚太多——表單就不再是表單，而是一個小小的水族箱。
+最大的收穫是：題目要的是「把輸入元件用得有道理」，而不是「把元件塞滿」。當每個元件都有一個非它不可的位置——ColorPicker 調 LED、PhotoPicker 貼背景、MultiDatePicker 排換水日、Stepper 加魚直到魚太多——表單就不再是表單，而是一個小小的水族箱。
 
 專案放在 [github.com/wcrae122/AquaLab](https://github.com/wcrae122/AquaLab)：Xcode 15+、iOS 17+、沒有任何第三方套件；`xcodebuild test` 可跑 92 個測試，README 有完整規則、架構與 20 張模擬器截圖。歡迎抓下來調一座自己的三星魚缸。

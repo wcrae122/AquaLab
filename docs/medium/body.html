@@ -1,0 +1,51 @@
+<p>這篇是「彼得潘的 999 道 SwiftUI / UIKit / Flutter / Jetpack Compose App 謎題」#233 的作品紀錄。題目要求很直接：用 SwiftUI / UIKit / Flutter 做一個結合各種輸入元件和顯示 alert 的 App，<b>使用的輸入元件愈多愈好</b>。原文列出的 SwiftUI 元件有 12 個：TextField、Slider、Toggle、Picker、DatePicker、MultiDatePicker、Stepper、TextEditor、contextMenu、alert、PhotoPicker、ColorPicker；UIKit 元件有 11 個：UIButton、UITextField、UISlider、UISwitch、UISegmentedControl、UIDatePicker、UITextView、UIStepper、UIAlertController、Pull Down Button、Pop Up Button。</p>
+<p>同一個題目我做了三次。前兩次是手搖飲點餐和派對邀請卡，看似不同主題，骨架其實一樣：選規格 → 即時預覽 → 算錢 → 送出。於是我問自己：如果拿掉價錢、拿掉卡片，還剩下什麼？</p>
+<p>答案是 <b>AquaLab 水族造景實驗室</b>：一座真的會動的魚缸、三條會隨輸入跳動的生態指標、一個「三條都過 70 分才能開缸」的小挑戰，以及開缸之後可以餵魚、換水的互動。程式碼放在 GitHub：<a href="https://github.com/wcrae122/AquaLab">wcrae122/AquaLab</a>。</p>
+<p>[[FIG1]]</p>
+<h3>玩法：造景 → 健檢 → 開缸 → 互動</h3>
+<p>整條動線都在同一頁完成，魚缸與底部的分數即時連動：</p>
+<ul><li><b>魚缸與居民</b>：Picker 選魚缸尺寸（小型缸 6／中型缸 12／大型缸 24 空間單位）、5 種魚（孔雀魚、日光燈、金魚、小丑魚、清潔蝦）、4 種造景主題（自然草原、日式枯山水、沉船秘境、霓虹礁岩）；Stepper 加魚，超過容量時先出現紅字提醒，按「開缸」再跳 alert 擋下。</li><li><b>環境與設備</b>：兩條 Slider 調水溫（18–30°C，每格 0.5°C）與 LED 亮度（20–100%，每格 10%）；四個 Toggle 開關打氣石（氧氣 +24，魚缸會冒氣泡）、過濾器（水質 +24）、水草（氧氣 +10／水質 +12，會搖擺）、加熱棒（舒適度 +6，會發光）。</li><li><b>LED 顏色與背景照片</b>：ColorPicker 調 LED 燈色，整缸水色、光暈、光線和霓虹礁岩的珊瑚都跟著變；PhotosPicker 從相簿挑一張照片，縮成 256 px 小圖貼在魚缸玻璃後面。</li><li><b>開缸日與換水日</b>：DatePicker 選 1 小時後～30 天內的開缸時間；MultiDatePicker 展開日曆，勾選今天起 30 天內要換水的日子（最多 7 天），魚缸健檢與「我的水族館」都會列出照顧行程。</li><li><b>魚缸健檢</b>：氧氣、水質、舒適度三條 0–100 的指標，三條都 ≥ 70 才能開缸；平均 ≥ 88 且空間使用率 ≤ 75% 給 ★★★、平均 ≥ 78 給 ★★☆、其餘 ★☆☆。</li><li><b>開缸之後</b>：按「餵食」飼料落下、魚群游過來搶食、冒出愛心，飽足度 +20%；100% 再餵就跳 alert「吃太飽了！」；按「換水」飽足度歸零、灑出閃亮水花。開缸成功的魚缸會收藏進「我的水族館」。</li></ul>
+<p>[[FIG2]]</p>
+<h3>沒有價錢，改成三條會隨輸入跳動的指標</h3>
+<p>通常這類訂製 App 最後都會接一個「總金額」，這次我把錢換成生態模擬。三條指標都夾在 0–100，門檻 70 分：</p>
+<pre><code>氧氣   = 38 + 缸體緩衝(小 0／中 6／大 12) + 打氣石 24 + 過濾器 14 + 水草 10 + 清潔蝦 8
+         − 魚隻數 × 魚種耗氧
+水質   = 42 + 缸體緩衝(小 0／中 4／大 8) + 過濾器 24 + 水草 12 + 清潔蝦 16
+         − 魚隻數 × 魚種污染
+舒適度 = 水溫分 × 0.7 + 空間分 × 0.3 + 加熱棒 6 + 水草 4
+         水溫分 = max(0, 100 − |水溫 − 魚種理想水溫| × 18)
+         空間分 = 使用率 ≤ 0.75 → 100；0.75–1.0 線性降到 70；&gt; 1.0 再往下扣
+平均分 = 三項平均（四捨五入）
+星等   = 三項都 ≥ 70 才開始給星：平均 ≥ 88 且使用率 ≤ 0.75 → ★★★；≥ 78 → ★★☆；其餘 ★☆☆</code></pre>
+<p>五種魚各有自己的空間、耗氧、污染與理想水溫：</p>
+<ul><li><b>孔雀魚</b>：每尾 1 空間單位、耗氧 1.0、污染 0.6、理想 26.0°C，溫和好養的入門首選。</li><li><b>日光燈</b>：耗氧 1.25、污染 0.6、理想 25.0°C，群游時像水裡的一道光。</li><li><b>金魚</b>：每尾要 2 空間單位、耗氧 2.0、污染 1.25、理想 20.0°C，優雅但吃多拉多，需要大空間與涼一點的水。</li><li><b>小丑魚</b>：每尾 1.5 空間單位、耗氧 1.5、污染 1.0、理想 26.5°C，喜歡溫暖的水。</li><li><b>清潔蝦</b>：每尾 0.5 空間單位、耗氧 0.5、污染 0.25、理想 25.5°C，自帶水質 +16、氧氣 +8，是清潔小幫手。</li></ul>
+<p>魚隻數 × 每尾空間 > 魚缸容量就是「魚太多」：小缸最多 6 尾孔雀魚或 3 尾金魚；大缸最多 24 尾孔雀魚、12 尾金魚或 16 尾小丑魚。容量、三條指標與星等全部由同一個純函式 <code>EcologyEngine</code> 計算。</p>
+<p>預設值是故意的：中型缸、孔雀魚 8 尾、自然草原、26°C、80%、打氣石＋過濾器＋水草，算出來氧氣 84、水質 77、舒適度 100，平均 <b>87 分 ★★☆</b>——可以開缸，但少養兩隻（6 尾）就變 88 分 ★★★，留一點「再調一下」的空間給玩家。</p>
+<h4>教練建議：沒過就告訴你怎麼救</h4>
+<p>三條指標只要有一條低於 70，按「開缸」就會跳出「魚缸還沒準備好」，列出沒過的指標並針對<b>你現在沒開的設備、魚隻數、水溫、魚缸大小</b>給建議，例如「打開『打氣石』：氧氣 +24，魚缸裡還會冒出氣泡」「把水溫調到 26.0°C：這是孔雀魚最舒服的溫度」「換成清潔蝦：自帶水質 +16，或減少魚隻」。三條都過了但只有 2★ 時，則提示還差「空間使用率 ≤ 75%」還是「平均分 ≥ 88」。</p>
+<p>[[FIG3]]</p>
+<p>[[FIG4]]</p>
+<h3>開缸之後：餵食、換水與隨機造景</h3>
+<ul><li><b>餵食</b>：飽足度 +20%、飼料落下、魚群在 5.5 秒內游向飼料、開心地冒出愛心；飽足度 100% 再餵就跳 alert「吃太飽了！」，提醒你按「換水」清一下。</li><li><b>換水</b>：飽足度歸零、10 顆閃亮水花由下往上升、搭配水滴音效。</li><li><b>隨機造景</b>：長按魚缸或魚缸健檢，由 <code>ScapeRandomizer</code> 骰出尺寸、魚種、主題、魚隻數（容量 30–85%）、水溫（魚種理想值 ±0.5°C）、亮度與 LED 顏色，並自動開好打氣石、過濾器、水草——保證骰出可以直接開缸的魚缸。</li><li><b>我的水族館</b>：每座開缸成功的魚缸變成縮小版靜態魚缸，加上名稱、魚種 × 數量、空間使用率、星等、分數、開缸日與換水日；上方統計已開缸座數、共養魚隻數與三星魚缸數。</li></ul>
+<h3>輸入元件怎麼放進同一條動線</h3>
+<h4>SwiftUI 元件（造景分頁）— 12 / 12</h4>
+<ul><li><b>TextField</b>：魚缸名稱（最多 14 字），會出現在健檢、分享文字與水族館。</li><li><b>Slider</b>：水溫 18–30°C 與 LED 亮度 20–100%。</li><li><b>Toggle</b>：打氣石、過濾器、水草、加熱棒四個設備開關，每個都直接加減指標。</li><li><b>Picker</b>：魚缸尺寸（segmented）、魚種（menu）、造景主題（menu）。</li><li><b>DatePicker</b>：開缸日與時間（1 小時後～30 天內），附「今晚 8 點／明天 10:00／3 天後 10:00」快選。</li><li><b>MultiDatePicker</b>：換水／保養日，在日曆上勾今天起 30 天內的日子，最多 7 天。</li><li><b>Stepper</b>：魚隻數量 1–24 尾，超過容量由 alert 擋下。</li><li><b>TextEditor</b>：照顧備註（最多 100 字）。</li><li><b>contextMenu</b>：長按魚缸或健檢——複製造景清單、隨機造景、清空重設。</li><li><b>alert</b>：魚太多、三條指標未達 70（含教練建議）、名稱或日期不合格、開缸確認、開缸成功、餵太多。</li><li><b>PhotoPicker</b>：背景照片，PhotosPicker 選圖、縮成 256 px 小圖貼在魚缸後面。</li><li><b>ColorPicker</b>：LED 燈光顏色，水色、光暈、光線與珊瑚都跟著它發光。</li></ul>
+<h4>UIKit 元件（快速開缸分頁）— 11 / 11</h4>
+<p>第二個分頁沒有一行 SwiftUI 控制項：整個表單由 <code>UIKitAquariumViewController</code> 用 UIStackView + Auto Layout + keyboardLayoutGuide 寫成，再用 UIViewControllerRepresentable 嵌進 TabView。輸入會先整理成跟 SwiftUI 分頁一樣的 <code>AquariumDraft</code>，所以分數、星等與 alert 文案完全一致。</p>
+<ul><li><b>UIButton</b>：「開缸」主要按鈕（UIButton.Configuration）與 alert 裡的「再造一缸」。</li><li><b>UITextField</b>：魚缸名稱，深海藍圓角外框、左側圖示、清除按鈕。</li><li><b>UISlider</b>：水溫滑桿，放開後自動對齊 0.5°C。</li><li><b>UISwitch</b>：打氣石開關，切換後下方「生態預估」即時更新。</li><li><b>UISegmentedControl</b>：魚缸尺寸（小型缸／中型缸／大型缸）。</li><li><b>UIDatePicker</b>：開缸日（compact 樣式）。</li><li><b>UITextView</b>：照顧備註，含 placeholder 與 100 字上限。</li><li><b>UIStepper</b>：魚隻數量 1–24 尾，旁邊同步顯示容量與使用率。</li><li><b>UIAlertController</b>：魚太多、指標不足（含教練建議）、開缸確認與成功。</li><li><b>Pull Down Button</b>：造景主題選單（UIButton + UIMenu，選完手動更新標題）。</li><li><b>Pop Up Button</b>：魚種選單（changesSelectionAsPrimaryAction = true，選取後按鈕標題自動同步）。</li></ul>
+<p>[[FIG5]]</p>
+<h3>技術筆記</h3>
+<h4>1. 魚缸是 Canvas + TimelineView 畫出來的，不是 GIF</h4>
+<p>整座魚缸由 <code>TankView</code> 以 30 fps 即時繪製：每尾魚沿著自己的利薩茹曲線游動，面向由水平速度正負決定；五種魚各有不同身體比例、花紋與顏色（孔雀魚斑點＋藍綠尾、日光燈發光條、金魚圓身大尾、小丑魚白條紋、清潔蝦彎身＋長觸鬚）。10 片水草葉子各有相位以 sin 搖擺，水體有 3 道緩慢漂移的光線，打氣石打開才有 9 顆氣泡由下往上冒，餵食時 7 顆飼料落下、魚群游過來，換水時 10 顆星星閃過；過濾器與加熱棒也只在打開時才畫出來。同一個 TankView 用 <code>animated: false</code> 畫靜態畫面，「我的水族館」清單直接重用。</p>
+<p>實作上有兩個小坑：Canvas 外層一定要固定 aspectRatio，否則魚缸會把版面撐開；搖晃動畫（KeyframeAnimator）要包在 TankView 外面，不能寫在 Canvas 內，不然每一幀都會從頭晃一次。</p>
+<h4>2. 邏輯全部抽成純函式，92 個單元測試</h4>
+<p>生態公式、驗證、文字組合、隨機造景都在 <code>Logic/</code>，不 import SwiftUI，所以可以在單元測試裡直接驗證。7 個測試檔共 92 個測試：EcologyEngineTests（24）、AquariumValidatorTests（21）、AquariumSummaryTests（12）、ScapeRandomizerTests（5）、AquariumStoreTests（11）、AquariumCatalogTests（10）、PhotoStickerTests（9）。</p>
+<p>寫測試最有感的是手算期望值：中型缸、孔雀魚 12 尾、設備全開、26°C，氧氣 92 − 12 = 80、水質 82 − 7.2 = 74.8 → 75、舒適度 70 × 0.7 + 70 × 0.3 + 4 = 95，平均 83.33 → 83 分 ★★☆——因為使用率 100% 超過 75%，不能拿三星。每個數字都先手算再寫進測試，公式改動時測試會立刻抓到。</p>
+<p>隨機造景則用可重現的 SplitMix64 種子跑 300 次，每一次都驗證「三項都 ≥ 70、水溫在理想 ±0.5°C、魚數不超過容量、空間使用率 ≤ 85%」——確保「隨機」永遠不會給出不能開缸的魚缸。</p>
+<h4>3. 介面只留標題、數值與狀態</h4>
+<p>第一版畫面塞滿了「（Pop Up Button）」「（UISlider）」與一行行說明文字，看起來像教學文件而不是 App。後來我把主畫面的元件名稱、括號註解與解釋小字全部拿掉，只留標題、數值、狀態與圖示；完整對照表移到右上角獨立的「輸入元件一覽」sheet。少了那些字，魚缸才是主角，也才像一個真的可以玩的東西。</p>
+<h4>4. 素材全部程式原創，只有音效是 CC0</h4>
+<p>魚缸、App 圖示、背景插畫都是程式畫的：TankView 用 SwiftUI Canvas；圖示與黃昏背景用 Pillow 腳本（Tools/make_artwork.py）產生，沒有任何第三方圖片。9 個音效選自 Kenney Interface Sounds（CC0 1.0，透過 OpenGameArt 取得），轉成 WAV 放進專案，來源與對應都記在 CREDITS.md。</p>
+<h3>小結</h3>
+<p>同一個題目做了三次，最大的收穫是：題目要的是「把輸入元件用得有道理」，而不是「把元件塞滿」。當每個元件都有一個非它不可的位置——ColorPicker 調 LED、PhotoPicker 貼背景、MultiDatePicker 排換水日、Stepper 加魚直到魚太多——表單就不再是表單，而是一個小小的水族箱。</p>
+<p>專案放在 <a href="https://github.com/wcrae122/AquaLab">github.com/wcrae122/AquaLab</a>：Xcode 15+、iOS 17+、沒有任何第三方套件；<code>xcodebuild test</code> 可跑 92 個測試，README 有完整規則、架構與 20 張模擬器截圖。歡迎抓下來調一座自己的三星魚缸。</p>

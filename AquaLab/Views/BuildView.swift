@@ -137,21 +137,6 @@ struct BuildView: View {
             .allowsHitTesting(false)
 
             VStack(spacing: 12) {
-                HStack {
-                    Text("LIVE TANK")
-                        .font(.system(size: 10, weight: .heavy, design: .rounded))
-                        .tracking(2)
-                        .foregroundStyle(Theme.textSecondary)
-                    Spacer()
-                    Text("\(draft.tankSize.title)・\(draft.theme.title)")
-                        .font(.caption.weight(.bold))
-                        .foregroundStyle(Theme.textPrimary)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 5)
-                        .background(Capsule().fill(.white.opacity(0.12)))
-                }
-                .padding(.horizontal, 6)
-
                 KeyframeAnimator(initialValue: TankWiggleValues(), trigger: tankTrigger) { values in
                     TankView(
                         configuration: tankConfiguration,
@@ -211,10 +196,6 @@ struct BuildView: View {
                     .buttonStyle(PressableStyle())
                     .accessibilityIdentifier("button.changeWater")
                 }
-
-                Text("長按魚缸：複製造景清單、隨機造景、清空重設")
-                    .font(.caption2)
-                    .foregroundStyle(Theme.textTertiary)
             }
             .padding(.vertical, 16)
             .padding(.horizontal, 14)
@@ -264,7 +245,7 @@ struct BuildView: View {
     // MARK: - 1. 魚缸名稱（TextField）
 
     private var nameCard: some View {
-        SectionCard(title: "魚缸名稱", systemImage: "tag.fill", subtitle: "必填・最多 \(EcologyEngine.maxTankNameLength) 個字") {
+        SectionCard(title: "魚缸名稱", systemImage: "tag.fill") {
             HStack(spacing: 10) {
                 Image(systemName: "pencil.line")
                     .foregroundStyle(Theme.aqua)
@@ -293,10 +274,6 @@ struct BuildView: View {
             .padding(.horizontal, 12)
             .padding(.vertical, 12)
             .background(fieldBackground)
-
-            Text("名字會顯示在魚缸健檢、分享文字和「我的水族館」裡。")
-                .font(.caption)
-                .foregroundStyle(Theme.textTertiary)
         }
     }
 
@@ -327,27 +304,23 @@ struct BuildView: View {
 
     private var residentsCard: some View {
         let species = draft.species
-        let tank = draft.tankSize
         let overstocked = draft.fishCount > report.maxFishCount
 
-        return SectionCard(title: "魚缸與居民", systemImage: "fish.fill", subtitle: "容量 \(tank.capacity) 單位") {
-            VStack(alignment: .leading, spacing: 8) {
-                rowTitle("魚缸尺寸", value: "\(tank.shortTitle)・\(tank.capacity) 空間單位")
-                Picker("魚缸尺寸", selection: $draft.tankSize) {
-                    ForEach(TankSize.allCases) { size in
-                        Text(size.title).tag(size)
-                    }
+        return SectionCard(title: "魚缸與居民", systemImage: "fish.fill") {
+            Picker("魚缸尺寸", selection: $draft.tankSize) {
+                ForEach(TankSize.allCases) { size in
+                    Text(size.title).tag(size)
                 }
-                .pickerStyle(.segmented)
-                .labelsHidden()
-                .accessibilityIdentifier("picker.tankSize")
             }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .accessibilityIdentifier("picker.tankSize")
 
             VStack(alignment: .leading, spacing: 6) {
                 fieldLabel("魚種", trailing: "理想水溫 \(EcologyEngine.temperatureText(species.idealTemperature))")
                 Picker("魚種", selection: $draft.species) {
                     ForEach(FishSpecies.allCases) { item in
-                        Text("\(item.title)・\(item.tagline)").tag(item)
+                        Text(item.title).tag(item)
                     }
                 }
                 .pickerStyle(.menu)
@@ -357,16 +330,6 @@ struct BuildView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(fieldBackground)
                 .accessibilityIdentifier("picker.species")
-            }
-
-            HStack(spacing: 8) {
-                Image(systemName: "sparkles")
-                    .foregroundStyle(Theme.gold)
-                Text(species.tagline)
-                    .font(.footnote)
-                    .foregroundStyle(Theme.textSecondary)
-                Spacer(minLength: 0)
-                tag("每尾 \(spaceText(species.spacePerFish)) 單位", color: Theme.aqua)
             }
 
             divider
@@ -387,27 +350,13 @@ struct BuildView: View {
                 .accessibilityIdentifier("picker.theme")
             }
 
-            HStack(spacing: 8) {
-                Image(systemName: "leaf.fill")
-                    .foregroundStyle(draft.theme.plantTint.lightened(0.15).color)
-                Text(draft.theme.tagline)
-                    .font(.footnote)
-                    .foregroundStyle(Theme.textSecondary)
-                Spacer(minLength: 0)
-            }
-
             divider
 
             VStack(alignment: .leading, spacing: 8) {
                 HStack(spacing: 12) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("魚隻數量")
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Theme.textPrimary)
-                        Text("每次 +1，範圍 \(EcologyEngine.minFishCount)–\(EcologyEngine.maxFishCount) 尾")
-                            .font(.caption)
-                            .foregroundStyle(Theme.textTertiary)
-                    }
+                    Text("魚隻數量")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Theme.textPrimary)
                     Spacer(minLength: 6)
                     Stepper(value: $draft.fishCount, in: EcologyEngine.minFishCount...EcologyEngine.maxFishCount, step: 1) {
                         Text("\(draft.fishCount) 尾")
@@ -421,43 +370,20 @@ struct BuildView: View {
                     .accessibilityIdentifier("stepper.fishCount")
                 }
 
-                Text(fishHint(overstocked: overstocked))
+                Text(fishStatusText(overstocked: overstocked))
                     .font(.caption.weight(overstocked ? .bold : .regular))
                     .foregroundStyle(overstocked ? Theme.danger : Theme.textTertiary)
-                    .fixedSize(horizontal: false, vertical: true)
+                    .contentTransition(.numericText())
             }
         }
     }
 
-    private func fishHint(overstocked: Bool) -> String {
-        let species = draft.species
+    /// 魚隻數量列的狀態：容量上限與目前空間使用率（超量時直接說多幾尾）。
+    private func fishStatusText(overstocked: Bool) -> String {
         if overstocked {
-            return "⚠️ \(draft.tankSize.title)最多只能養 \(report.maxFishCount) 尾\(species.title)，目前多出 \(draft.fishCount - report.maxFishCount) 尾；按「開缸」時會跳出 alert 提醒你調整。"
+            return "⚠️ 超過容量 \(draft.fishCount - report.maxFishCount) 尾（最多 \(report.maxFishCount) 尾）"
         }
-        let remaining = report.maxFishCount - draft.fishCount
-        return "這個缸最多可養 \(report.maxFishCount) 尾\(species.title)，目前空間使用 \(EcologyEngine.percentText(report.loadRatio))，還可以再加 \(remaining) 尾。"
-    }
-
-    private func rowTitle(_ title: String, value: String) -> some View {
-        HStack {
-            Text(title)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Theme.textPrimary)
-            Spacer()
-            Text(value)
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(Theme.textSecondary)
-        }
-    }
-
-    private func tag(_ text: String, color: Color) -> some View {
-        Text(text)
-            .font(.caption2.weight(.bold))
-            .foregroundStyle(color)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 4)
-            .background(Capsule().fill(color.opacity(0.14)))
-            .fixedSize()
+        return "最多 \(report.maxFishCount) 尾・空間使用 \(EcologyEngine.percentText(report.loadRatio))"
     }
 
     private var divider: some View {
@@ -465,10 +391,6 @@ struct BuildView: View {
             .fill(.white.opacity(0.08))
             .frame(height: 1)
             .padding(.vertical, 2)
-    }
-
-    private func spaceText(_ value: Double) -> String {
-        value == value.rounded() ? String(format: "%.0f", value) : String(format: "%.1f", value)
     }
 
     // MARK: - 3. 環境與設備（Slider × 2 + Toggle × 4）
@@ -498,19 +420,6 @@ struct BuildView: View {
                 .accessibilityLabel("水溫")
                 .accessibilityValue(EcologyEngine.temperatureText(draft.waterTemperature))
                 .accessibilityIdentifier("slider.temperature")
-                HStack {
-                    Text("18°C")
-                    Spacer()
-                    Text("\(species.title)理想 \(EcologyEngine.temperatureText(species.idealTemperature))")
-                        .foregroundStyle(Theme.gold)
-                    Spacer()
-                    Text("30°C")
-                }
-                .font(.caption2)
-                .foregroundStyle(Theme.textTertiary)
-                Text(tempOff > 0.75 ? "離\(species.title)的理想水溫差了 \(String(format: "%.1f", tempOff))°C，舒適度會被扣分。" : "水溫正對\(species.title)的胃口，舒適度加分中。")
-                    .font(.caption)
-                    .foregroundStyle(tempOff > 0.75 ? Theme.coral : Theme.textTertiary)
             }
 
             VStack(alignment: .leading, spacing: 6) {
@@ -533,15 +442,6 @@ struct BuildView: View {
                 .accessibilityLabel("LED 燈光亮度")
                 .accessibilityValue("\(Int(draft.lightBrightness))%")
                 .accessibilityIdentifier("slider.brightness")
-                HStack {
-                    Text("20% 微光")
-                    Spacer()
-                    Text("每格 10%")
-                    Spacer()
-                    Text("100% 全亮")
-                }
-                .font(.caption2)
-                .foregroundStyle(Theme.textTertiary)
             }
 
             divider
@@ -552,7 +452,6 @@ struct BuildView: View {
                     tint: Theme.aqua,
                     title: "打氣石",
                     badge: "氧氣 +\(EcologyEngine.aeratorOxygenBonus)",
-                    caption: "魚缸會冒出氣泡，魚也游得更起勁",
                     isOn: $draft.aerator,
                     identifier: "toggle.aerator"
                 )
@@ -562,7 +461,6 @@ struct BuildView: View {
                     tint: Theme.aqua,
                     title: "過濾器",
                     badge: "水質 +\(EcologyEngine.filterWaterBonus)",
-                    caption: "右上角多一個過濾盒，水質與氧氣都加分",
                     isOn: $draft.filter,
                     identifier: "toggle.filter"
                 )
@@ -572,7 +470,6 @@ struct BuildView: View {
                     tint: draft.theme.plantTint.lightened(0.15).color,
                     title: "水草",
                     badge: "氧氣 +\(EcologyEngine.plantsOxygenBonus)・水質 +\(EcologyEngine.plantsWaterBonus)",
-                    caption: "魚缸裡長出會搖擺的水草，舒適度再 +\(EcologyEngine.plantsComfortBonus)",
                     isOn: $draft.livePlants,
                     identifier: "toggle.plants"
                 )
@@ -582,7 +479,6 @@ struct BuildView: View {
                     tint: Theme.coral,
                     title: "加熱棒",
                     badge: "舒適度 +\(EcologyEngine.heaterComfortBonus)",
-                    caption: "左下角多一根發光的加熱棒，天冷水溫不下降",
                     isOn: $draft.heater,
                     identifier: "toggle.heater"
                 )
@@ -595,7 +491,6 @@ struct BuildView: View {
         tint: Color,
         title: String,
         badge: String,
-        caption: String,
         isOn: Binding<Bool>,
         identifier: String
     ) -> some View {
@@ -608,23 +503,18 @@ struct BuildView: View {
                     .font(.system(size: 14, weight: .bold))
                     .foregroundStyle(tint)
             }
-            VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 6) {
-                    Text(title)
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Theme.textPrimary)
-                    Text(badge)
-                        .font(.system(size: 10, weight: .bold))
-                        .foregroundStyle(Theme.gold)
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 2)
-                        .background(Capsule().fill(Theme.gold.opacity(0.14)))
-                        .fixedSize()
-                }
-                Text(caption)
-                    .font(.caption)
-                    .foregroundStyle(Theme.textSecondary.opacity(0.85))
-                    .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 6) {
+                Text(title)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.textPrimary)
+                Text(badge)
+                    .font(.system(size: 10, weight: .bold))
+                    .foregroundStyle(Theme.gold)
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 2)
+                    .background(Capsule().fill(Theme.gold.opacity(0.14)))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
             }
             Spacer(minLength: 6)
             Toggle("", isOn: isOn)
@@ -646,17 +536,11 @@ struct BuildView: View {
     }
 
     private var lightCard: some View {
-        SectionCard(title: "LED 燈光顏色與背景照片", systemImage: "paintpalette.fill", subtitle: "選填・免費") {
+        SectionCard(title: "LED 燈光顏色與背景照片", systemImage: "paintpalette.fill") {
             HStack(spacing: 12) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("LED 燈光顏色")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Theme.textPrimary)
-                    Text("用 ColorPicker 調燈色：水色、光暈、光線和霓虹礁岩的珊瑚都會跟著變。")
-                        .font(.caption)
-                        .foregroundStyle(Theme.textSecondary.opacity(0.85))
-                        .fixedSize(horizontal: false, vertical: true)
-                }
+                Text("LED 燈光顏色")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.textPrimary)
                 Spacer(minLength: 6)
                 ColorPicker("LED 燈光顏色", selection: tintBinding, supportsOpacity: false)
                     .labelsHidden()
@@ -669,15 +553,9 @@ struct BuildView: View {
 
             HStack(spacing: 12) {
                 backdropThumbnail
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("背景照片")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Theme.textPrimary)
-                    Text(draft.backdropPhotoData == nil ? "從相簿挑一張照片，貼在魚缸玻璃後面當背景板" : "這張照片會貼在魚缸後面，也會存進「我的水族館」")
-                        .font(.caption)
-                        .foregroundStyle(Theme.textSecondary.opacity(0.85))
-                        .fixedSize(horizontal: false, vertical: true)
-                }
+                Text("背景照片")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.textPrimary)
                 Spacer(minLength: 4)
                 VStack(alignment: .trailing, spacing: 6) {
                     PhotosPicker(selection: $photoItem, matching: .images, photoLibrary: .shared()) {
@@ -720,10 +598,6 @@ struct BuildView: View {
             .padding(.horizontal, 12)
             .padding(.vertical, 10)
             .background(fieldBackground)
-
-            Text("照片只會縮成 256 px 小圖存在這台手機的水族館裡，不會上傳。")
-                .font(.caption2)
-                .foregroundStyle(Theme.textTertiary)
         }
         .onChange(of: photoItem) { _, newItem in
             loadPhoto(from: newItem)
@@ -797,9 +671,10 @@ struct BuildView: View {
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(Theme.textPrimary)
                     Spacer()
-                    Text("DatePicker")
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(Theme.textTertiary)
+                    Text(AquariumSummary.dateTimeText(for: draft.setupDate))
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Theme.textSecondary)
+                        .contentTransition(.numericText())
                 }
                 HStack(spacing: 8) {
                     DatePicker(
@@ -813,10 +688,6 @@ struct BuildView: View {
                     .accessibilityIdentifier("datepicker.setup")
                     Spacer(minLength: 0)
                 }
-                Text("開缸日：\(AquariumSummary.dateTimeText(for: draft.setupDate))（至少 1 小時後、最多 30 天內）")
-                    .font(.caption)
-                    .foregroundStyle(Theme.textSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
             }
 
             HStack(spacing: 8) {
@@ -835,14 +706,17 @@ struct BuildView: View {
 
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
-                    Text("換水／保養日（MultiDatePicker）")
+                    Text("換水／保養日")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(Theme.textPrimary)
                     Spacer(minLength: 6)
-                    if draft.maintenanceDates.isEmpty {
-                        tag("選填", color: Theme.textSecondary)
-                    } else {
-                        tag("已排 \(draft.maintenanceDates.count) 天", color: Theme.aqua)
+                    if !draft.maintenanceDates.isEmpty {
+                        Text("已排 \(draft.maintenanceDates.count) 天")
+                            .font(.caption2.weight(.bold))
+                            .foregroundStyle(Theme.aqua)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .background(Capsule().fill(Theme.aqua.opacity(0.14)))
                     }
                 }
 
@@ -850,11 +724,6 @@ struct BuildView: View {
                     .tint(Theme.aqua)
                     .accessibilityIdentifier("multidatepicker.maintenance")
                     .accessibilityLabel("換水與保養日")
-
-                Text(maintenanceHint)
-                    .font(.caption)
-                    .foregroundStyle(Theme.textSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
 
                 if !dates.isEmpty {
                     HStack(spacing: 8) {
@@ -904,13 +773,6 @@ struct BuildView: View {
             }
             SoundPlayer.shared.play(.tap)
         }
-    }
-
-    private var maintenanceHint: String {
-        if draft.maintenanceDates.isEmpty {
-            return "在日曆上點選今天起 30 天內要換水的日子（最多 \(EcologyEngine.maxMaintenanceDays) 天）。排好之後，魚缸健檢與「我的水族館」都會列出照顧行程。"
-        }
-        return "已排 \(draft.maintenanceDates.count) 天：\(AquariumSummary.maintenanceText(for: draft)). 按「清除」可以重新安排。"
     }
 
     /// MultiDatePicker 可選範圍：今天 00:00 起、到 30 天後 00:00 為止（不含）→ 今天起共 30 天。
@@ -1010,7 +872,7 @@ struct BuildView: View {
 
     private var healthCard: some View {
         let overstocked = draft.fishCount > report.maxFishCount
-        return SectionCard(title: "魚缸健檢", systemImage: "heart.text.square.fill", subtitle: "長按有更多動作") {
+        return SectionCard(title: "魚缸健檢", systemImage: "heart.text.square.fill") {
             VStack(alignment: .leading, spacing: 14) {
                 HStack(alignment: .center, spacing: 10) {
                     VStack(alignment: .leading, spacing: 3) {
@@ -1060,13 +922,6 @@ struct BuildView: View {
                 }
 
                 coachSection(overstocked: overstocked)
-
-                HStack(spacing: 6) {
-                    Image(systemName: "hand.tap.fill")
-                    Text("長按卡片：複製造景清單、隨機造景、清空重設")
-                }
-                .font(.caption2)
-                .foregroundStyle(Theme.textTertiary)
             }
         }
     }
@@ -1506,7 +1361,7 @@ struct BuildView: View {
         feedingStart = nil
         SoundPlayer.shared.play(.pick)
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
-        showToast("隨機造景：\(updated.tankSize.title) × \(updated.species.title) × \(updated.theme.title)（保證合格）")
+        showToast("隨機造景：\(updated.tankSize.title) × \(updated.species.title) × \(updated.theme.title)")
     }
 
     private func copyScape() {

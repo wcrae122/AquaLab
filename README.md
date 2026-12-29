@@ -8,7 +8,7 @@ AquaLab 是一個**會動的魚缸設計遊戲**：挑魚缸尺寸、魚種與�
 App 分成兩個分頁：
 
 - **造景**：SwiftUI 主流程，把題目列出的 **12 種 SwiftUI 輸入元件**全部放進同一條動線。
-- **UIKit 快速開缸**：同一份魚缸／魚種／主題清單與生態引擎，改用純 UIKit（`UIViewController` + 手寫 Auto Layout）做出第二條表單，涵蓋題目列出的 **11 種 UIKit 輸入元件**。
+- **快速開缸**：同一份魚缸／魚種／主題清單與生態引擎，改用純 UIKit（`UIViewController` + 手寫 Auto Layout）做出第二條表單，涵蓋題目列出的 **11 種 UIKit 輸入元件**。
 
 ## 畫面截圖
 
@@ -30,7 +30,7 @@ App 分成兩個分頁：
 |---|---|---|
 | <img src="docs/screenshots/10-feed.png" width="240"> | <img src="docs/screenshots/11-unbalanced-alert.png" width="240"> | <img src="docs/screenshots/12-overstocked-alert.png" width="240"> |
 
-| 開缸前確認 alert | 開缸成功 alert（三星） | UIKit 快速開缸（純 UIKit 表單） |
+| 開缸前確認 alert | 開缸成功 alert（三星） | 快速開缸（純 UIKit 表單） |
 |---|---|---|
 | <img src="docs/screenshots/13-confirm-alert.png" width="240"> | <img src="docs/screenshots/14-success-alert.png" width="240"> | <img src="docs/screenshots/15-uikit-form.png" width="240"> |
 
@@ -63,7 +63,7 @@ App 右上角的「元件一覽」按鈕（`ComponentChecklistView`）也會列�
 | `PhotoPicker` | `PhotosPicker` 從相簿挑一張背景照片貼在魚缸玻璃後面（可換一張或移除），縮成 256 px 並存進水族館 |
 | `ColorPicker` | LED 燈光顏色：整缸水色、光暈、光線與霓虹礁岩的珊瑚都會跟著這個顏色發光 |
 
-### UIKit 元件（UIKit 快速開缸分頁）— 11 / 11
+### UIKit 元件（快速開缸分頁）— 11 / 11
 
 | 題目元件 | 在 AquaLab 的用途 |
 |---|---|
@@ -150,6 +150,8 @@ UIKit 分頁的畫面完全由 `UIKitAquariumViewController` 以程式碼建立�
 
 深海午夜色系：近黑藍綠底色（`#031018` → `#0B3340` 漸層）、深海卡片（`#0E2B37`）、水藍（`#3DDCC8`）與金橘（`#FFD166`／`#FF8A65`）點綴；固定深色模式，讓 alert、日曆、鍵盤等系統元件與自訂配色一致。
 
+主畫面上只保留標題、數值與狀態，不顯示元件名稱（例如「Pop Up Button」「UISlider」）或一行式的說明文字；每個控制項是什麼、怎麼操作，靠本身的圖示、標題與即時回饋表達。完整列出「哪個元件用在哪裡」的說明集中在右上角的「輸入元件一覽」sheet（`ComponentChecklistView`），不佔用主畫面。
+
 ## 開啟與執行
 
 需求：Xcode 15 以上、iOS 17 以上、Swift 5.9 以上；純 SwiftUI + UIKit，**沒有任何第三方套件**。
@@ -229,7 +231,7 @@ AquaLab/
 │  │  ├─ PhotoSticker.swift      PhotosPicker 照片縮圖與壓縮
 │  │  └─ DemoLaunch.swift        DEBUG 展示模式啟動參數 + 截圖用範例資料
 │  ├─ Views/
-│  │  ├─ RootView.swift          TabView（造景／UIKit 快速開缸）
+│  │  ├─ RootView.swift          TabView（造景／快速開缸）
 │  │  ├─ BuildView.swift         造景頁（所有 SwiftUI 輸入元件、餵食／換水互動、魚缸健檢、完整 alert 流程）
 │  │  ├─ TankView.swift          Canvas + TimelineView 的即時魚缸
 │  │  ├─ SectionCard.swift       造景頁卡片容器
@@ -253,7 +255,7 @@ AquaLab/
 
 | 啟動參數 | 效果 |
 |---|---|
-| `-demoTab 1` | 直接開到「UIKit 快速開缸」分頁 |
+| `-demoTab 1` | 直接開到「快速開缸」分頁 |
 | `-demoPreset reef` / `zen` / `neon` | 套用範例魚缸（reef：小藍的家 87 分 ★★☆；zen：枯山水・靜 91 分 ★★★＋背景照片；neon：霓虹礁岩 86 分 ★★☆） |
 | `-demoScroll residents`（或 `environment`、`light`、`schedule`、`health`…） | 捲到指定卡片 |
 | `-demoAlert confirm` / `unbalanced` / `overstocked` / `missingName` / `feed` / `overfed` / `success` | 自動跳出對應的 alert，或觸發一次餵食 |

@@ -17,7 +17,7 @@ struct ComponentChecklistView: View {
                     )
                     section(
                         title: "UIKit 元件",
-                        subtitle: "「UIKit 快速開缸」分頁",
+                        subtitle: "「快速開缸」分頁",
                         tint: Theme.gold,
                         items: ComponentCatalog.uiKit
                     )

@@ -62,10 +62,6 @@ struct AquariumCollectionView: View {
                             }
                         }
                 }
-                Text("長按任一座魚缸可以拆掉")
-                    .font(.caption2)
-                    .foregroundStyle(Theme.textTertiary)
-                    .padding(.top, 2)
             }
             .padding(.horizontal, 16)
             .padding(.top, 10)
@@ -82,9 +78,6 @@ struct AquariumCollectionView: View {
                     .font(.system(.headline, design: .rounded).weight(.bold))
                     .foregroundStyle(Theme.textPrimary)
                 Spacer()
-                Text("最多保留 \(AquariumStore.maxRecords) 座")
-                    .font(.caption.weight(.medium))
-                    .foregroundStyle(Theme.textTertiary)
             }
             HStack(spacing: 8) {
                 statTile(value: "\(store.totalTanks)", unit: "座", title: "已開缸")

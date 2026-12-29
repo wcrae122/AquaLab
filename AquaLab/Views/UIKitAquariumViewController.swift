@@ -142,21 +142,11 @@ final class UIKitAquariumViewController: UIViewController {
 
     private func buildForm() {
         let titleLabel = UILabel()
-        titleLabel.text = "UIKit 快速開缸"
+        titleLabel.text = "快速開缸"
         titleLabel.font = .systemFont(ofSize: 28, weight: .heavy)
         titleLabel.textColor = Theme.UI.textPrimary
-
-        let subtitleLabel = UILabel()
-        subtitleLabel.text = "同一份魚缸、魚種與主題清單，改用純 UIKit 元件打造。所有控制項都直接放在這個 UIViewController 裡，下方的「生態預估」會即時跟著變。"
-        subtitleLabel.font = .systemFont(ofSize: 14, weight: .medium)
-        subtitleLabel.textColor = Theme.UI.textSecondary
-        subtitleLabel.numberOfLines = 0
-
-        let header = UIStackView(arrangedSubviews: [titleLabel, subtitleLabel])
-        header.axis = .vertical
-        header.spacing = 6
-        contentStack.addArrangedSubview(header)
-        contentStack.setCustomSpacing(18, after: header)
+        contentStack.addArrangedSubview(titleLabel)
+        contentStack.setCustomSpacing(18, after: titleLabel)
 
         let cardOne = makeCard([
             makeNameField(),
@@ -289,13 +279,13 @@ final class UIKitAquariumViewController: UIViewController {
         tankNameField.leftView = icon
         tankNameField.leftViewMode = .always
 
-        return verticalRow(caption: "魚缸名稱（最多 \(EcologyEngine.maxTankNameLength) 個字）", control: tankNameField)
+        return verticalRow(caption: "魚缸名稱", control: tankNameField)
     }
 
     // MARK: 魚種（Pop Up Button）
 
     private func makeSpeciesPopUpRow() -> UIView {
-        var config = makePillConfiguration(title: "\(species.title)・\(species.tagline)", trailingSymbol: "chevron.up.chevron.down")
+        var config = makePillConfiguration(title: species.title, trailingSymbol: "chevron.up.chevron.down")
         speciesButton.configuration = config
         speciesButton.contentHorizontalAlignment = .fill
         speciesButton.showsMenuAsPrimaryAction = true
@@ -305,17 +295,12 @@ final class UIKitAquariumViewController: UIViewController {
         speciesButton.accessibilityLabel = "魚種"
         rebuildSpeciesMenu()
 
-        tempHintLabel.font = .systemFont(ofSize: 13, weight: .semibold)
-        tempHintLabel.textColor = Theme.UI.gold
-        tempHintLabel.numberOfLines = 0
-        refreshTempHint()
-
-        return verticalRow(caption: "魚種（Pop Up Button）", control: speciesButton, hint: tempHintLabel)
+        return verticalRow(caption: "魚種", control: speciesButton)
     }
 
     private func rebuildSpeciesMenu() {
         let actions = FishSpecies.allCases.map { [weak self] item in
-            UIAction(title: "\(item.title)・\(item.tagline)", state: item == self?.species ? .on : .off) { [weak self] _ in
+            UIAction(title: item.title, state: item == self?.species ? .on : .off) { [weak self] _ in
                 guard let self else { return }
                 self.species = item
                 self.updateSpeciesButtonTitle(item: item)
@@ -329,13 +314,13 @@ final class UIKitAquariumViewController: UIViewController {
 
     private func updateSpeciesButtonTitle(item: FishSpecies) {
         var config = speciesButton.configuration ?? .filled()
-        config.title = "\(item.title)・\(item.tagline)"
+        config.title = item.title
         speciesButton.configuration = config
         speciesButton.accessibilityValue = item.title
     }
 
     private func refreshTempHint() {
-        tempHintLabel.text = "理想水溫 \(EcologyEngine.temperatureText(species.idealTemperature))・每尾佔 \(spaceText(species.spacePerFish)) 空間單位"
+        tempHintLabel.text = "理想 \(EcologyEngine.temperatureText(species.idealTemperature))"
     }
 
     // MARK: 造景主題（Pull Down Button）
@@ -349,12 +334,12 @@ final class UIKitAquariumViewController: UIViewController {
         themeButton.accessibilityLabel = "造景主題"
         rebuildThemeMenu()
         updateThemeButtonTitle()
-        return verticalRow(caption: "造景主題（Pull Down Button）", control: themeButton, hint: captionLabel("自然草原／日式枯山水／沉船秘境／霓虹礁岩（只影響造景與水草顏色，不影響分數）。"))
+        return verticalRow(caption: "造景主題", control: themeButton)
     }
 
     private func rebuildThemeMenu() {
         let actions = AquariumTheme.allCases.map { [weak self] item in
-            UIAction(title: "\(item.title)・\(item.tagline)", state: item == self?.theme ? .on : .off) { [weak self] _ in
+            UIAction(title: item.title, state: item == self?.theme ? .on : .off) { [weak self] _ in
                 self?.selectTheme(item)
             }
         }
@@ -363,7 +348,7 @@ final class UIKitAquariumViewController: UIViewController {
 
     private func updateThemeButtonTitle() {
         var config = themeButton.configuration ?? .filled()
-        config.title = "\(theme.title)・\(theme.tagline.prefix(6))…"
+        config.title = theme.title
         themeButton.configuration = config
         themeButton.accessibilityValue = theme.title
     }
@@ -397,7 +382,7 @@ final class UIKitAquariumViewController: UIViewController {
         fishHintLabel.font = .systemFont(ofSize: 13, weight: .semibold)
         fishHintLabel.numberOfLines = 0
 
-        return verticalRow(caption: "魚缸尺寸（UISegmentedControl）", control: sizeControl)
+        return verticalRow(caption: "魚缸尺寸", control: sizeControl)
     }
 
     @objc private func sizeChanged() {
@@ -427,9 +412,14 @@ final class UIKitAquariumViewController: UIViewController {
         tempValueLabel.setContentCompressionResistancePriority(.required, for: .horizontal)
         refreshTempValueLabel()
 
-        let header = horizontalRow(title: "水溫（UISlider）", trailing: [tempValueLabel])
-        let hint = captionLabel("每格 0.5°C，範圍 18–30°C；偏離理想水溫越多，舒適度扣越多。")
-        let stack = UIStackView(arrangedSubviews: [header, tempSlider, hint])
+        tempHintLabel.font = .systemFont(ofSize: 13, weight: .semibold)
+        tempHintLabel.textColor = Theme.UI.gold
+        tempHintLabel.setContentHuggingPriority(.required, for: .horizontal)
+        tempHintLabel.setContentCompressionResistancePriority(.required, for: .horizontal)
+        refreshTempHint()
+
+        let header = horizontalRow(title: "水溫", trailing: [tempHintLabel, tempValueLabel])
+        let stack = UIStackView(arrangedSubviews: [header, tempSlider])
         stack.axis = .vertical
         stack.spacing = 10
         return stack
@@ -462,12 +452,7 @@ final class UIKitAquariumViewController: UIViewController {
         aeratorSwitch.accessibilityIdentifier = "uikit.aeratorSwitch"
         aeratorSwitch.accessibilityLabel = "打氣石"
 
-        let row = horizontalRow(title: "打氣石（UISwitch，氧氣 +\(EcologyEngine.aeratorOxygenBonus)）", trailing: [aeratorSwitch])
-        let hint = captionLabel("打開後魚缸會冒氣泡；過濾器與水草在快速開缸時預設開啟。")
-        let stack = UIStackView(arrangedSubviews: [row, hint])
-        stack.axis = .vertical
-        stack.spacing = 6
-        return stack
+        return horizontalRow(title: "打氣石", trailing: [aeratorSwitch])
     }
 
     @objc private func aeratorChanged() {
@@ -492,7 +477,7 @@ final class UIKitAquariumViewController: UIViewController {
         fishCountLabel.setContentHuggingPriority(.required, for: .horizontal)
         fishCountLabel.setContentCompressionResistancePriority(.required, for: .horizontal)
 
-        let row = horizontalRow(title: "魚隻數量（UIStepper）", trailing: [fishCountLabel, fishCountStepper])
+        let row = horizontalRow(title: "魚隻數量", trailing: [fishCountLabel, fishCountStepper])
         let stack = UIStackView(arrangedSubviews: [row, fishHintLabel])
         stack.axis = .vertical
         stack.spacing = 8
@@ -529,11 +514,7 @@ final class UIKitAquariumViewController: UIViewController {
         pickerRow.alignment = .center
         pickerRow.spacing = 8
 
-        return verticalRow(
-            caption: "開缸日（UIDatePicker）",
-            control: pickerRow,
-            hint: captionLabel("最早可選 1 小時後，最晚可選 30 天內。")
-        )
+        return verticalRow(caption: "開缸日", control: pickerRow)
     }
 
     @objc private func setupChanged() {
@@ -587,7 +568,7 @@ final class UIKitAquariumViewController: UIViewController {
         noteCounterLabel.text = "0/\(EcologyEngine.maxNoteLength)"
         noteCounterLabel.setContentHuggingPriority(.required, for: .horizontal)
 
-        let header = horizontalRow(title: "照顧備註（UITextView）", trailing: [noteCounterLabel])
+        let header = horizontalRow(title: "照顧備註", trailing: [noteCounterLabel])
         let stack = UIStackView(arrangedSubviews: [header, container])
         stack.axis = .vertical
         stack.spacing = 8
@@ -621,7 +602,9 @@ final class UIKitAquariumViewController: UIViewController {
 
         ecoHintLabel.font = .systemFont(ofSize: 13, weight: .bold)
         ecoHintLabel.textColor = Theme.UI.aqua
-        ecoHintLabel.numberOfLines = 0
+        ecoHintLabel.numberOfLines = 1
+        ecoHintLabel.adjustsFontSizeToFitWidth = true
+        ecoHintLabel.minimumScaleFactor = 0.75
 
         let ecoCard = UIStackView(arrangedSubviews: [ecoRow, ecoDetailLabel, ecoHintLabel])
         ecoCard.axis = .vertical
@@ -688,21 +671,24 @@ final class UIKitAquariumViewController: UIViewController {
         ecoLabel.textColor = report.isBalanced && report.stars >= 3 ? Theme.UI.gold : (report.isBalanced ? Theme.UI.gold : Theme.UI.danger)
         ecoDetailLabel.text = AquariumSummary.metersText(for: report)
 
-        if report.isBalanced {
-            ecoHintLabel.text = report.stars == 3 ? "太完美了！三星魚缸，直接開缸吧。" : "三項都過關，可以開缸！\(EcologyEngine.threeStarTips(for: report).joined(separator: "；"))"
+        let overstocked = draft.fishCount > report.maxFishCount
+        if overstocked {
+            ecoHintLabel.text = "魚太多・超過容量 \(draft.fishCount - report.maxFishCount) 尾"
+            ecoHintLabel.textColor = Theme.UI.danger
+        } else if report.isBalanced {
+            ecoHintLabel.text = report.stars == 3 ? "三星魚缸・可以開缸" : "可以開缸"
             ecoHintLabel.textColor = Theme.UI.aqua
         } else {
             let names = report.problems.map { "\($0.title) \(report.value(for: $0))" }.joined(separator: "、")
-            ecoHintLabel.text = "還差：\(names)（三項都要 ≥ \(EcologyEngine.passThreshold) 才能開缸）"
+            ecoHintLabel.text = "還差：\(names)"
             ecoHintLabel.textColor = Theme.UI.danger
         }
 
-        let overstocked = draft.fishCount > report.maxFishCount
         if overstocked {
-            fishHintLabel.text = "⚠️ \(draft.tankSize.title)最多只能養 \(report.maxFishCount) 尾\(draft.species.title)，目前多出 \(draft.fishCount - report.maxFishCount) 尾。"
+            fishHintLabel.text = "⚠️ 超過容量 \(draft.fishCount - report.maxFishCount) 尾（最多 \(report.maxFishCount) 尾）"
             fishHintLabel.textColor = Theme.UI.danger
         } else {
-            fishHintLabel.text = "\(draft.tankSize.title)最多可養 \(report.maxFishCount) 尾\(draft.species.title)，目前空間使用 \(EcologyEngine.percentText(report.loadRatio))。"
+            fishHintLabel.text = "最多 \(report.maxFishCount) 尾・空間使用 \(EcologyEngine.percentText(report.loadRatio))"
             fishHintLabel.textColor = Theme.UI.textSecondary
         }
     }

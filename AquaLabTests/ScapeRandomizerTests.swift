@@ -97,7 +97,7 @@ final class ScapeRandomizerTests: XCTestCase {
             XCTAssertLessThanOrEqual(report.loadRatio, 0.85 + 0.0001, "隨機造景最多用到 85% 的空間")
             XCTAssertLessThanOrEqual(abs(result.waterTemperature - result.species.idealTemperature), 0.5 + 0.0001, "水溫要在理想值 ±0.5°C 內")
 
-            // 最重要的性質：隨機造景一定平衡、一定落在理想水溫附近，可以直接開缸。
+            // 最重要的性質：隨機造景一定平衡、一定落在理想水溫附近，可以直接創建魚缸。
             XCTAssertTrue(report.isBalanced, "\(result.tankSize.title) \(result.species.title) × \(result.fishCount) 應該要平衡")
             XCTAssertGreaterThanOrEqual(report.stars, 1)
             XCTAssertNil(AquariumValidator.validate(result, now: now, calendar: calendar))

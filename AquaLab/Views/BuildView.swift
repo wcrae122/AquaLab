@@ -2,12 +2,12 @@ import PhotosUI
 import SwiftUI
 import UIKit
 
-/// 各種會用到的 alert：開缸前問題、餵太多、開缸確認、開缸成功。
+/// 各種會用到的 alert：創建魚缸前問題、餵太多、創建魚缸確認、創建魚缸成功。
 enum AquariumAlert: Identifiable {
     case issue(AquariumIssue)
     case overfed
     case confirm
-    /// 開缸成功：carry 紀錄（當 id）、累計開缸數與組好的訊息文字。
+    /// 創建魚缸成功：carry 紀錄（當 id）、累計創建魚缸數與組好的訊息文字。
     case success(AquariumRecord, tanks: Int, message: String)
 
     var id: String {
@@ -35,7 +35,7 @@ enum AquariumAlert: Identifiable {
 }
 
 /// 「造景」分頁：把所有 SwiftUI 輸入元件放進同一條設計動線，
-/// 上方是會動的魚缸與餵食／換水互動，下方是即時「魚缸健檢」與開缸按鈕。
+/// 上方是會動的魚缸與餵食／換水互動，下方是即時「魚缸健檢」與創建魚缸按鈕。
 struct BuildView: View {
     @Environment(AquariumStore.self) private var store
     @AppStorage("aqualab.soundEnabled") private var soundEnabled = true
@@ -660,14 +660,14 @@ struct BuildView: View {
         }
     }
 
-    // MARK: - 5. 開缸日與換水日（DatePicker + MultiDatePicker）
+    // MARK: - 5. 創建魚缸日與換水日（DatePicker + MultiDatePicker）
 
     private var scheduleCard: some View {
         let dates = draft.sortedMaintenanceDates
-        return SectionCard(title: "開缸日與換水日", systemImage: "calendar") {
+        return SectionCard(title: "創建魚缸日與換水日", systemImage: "calendar") {
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
-                    Text("開缸日")
+                    Text("創建魚缸日")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(Theme.textPrimary)
                     Spacer()
@@ -678,7 +678,7 @@ struct BuildView: View {
                 }
                 HStack(spacing: 8) {
                     DatePicker(
-                        "開缸日",
+                        "創建魚缸日",
                         selection: $draft.setupDate,
                         in: Date().addingTimeInterval(EcologyEngine.minLeadTime)...Date().addingTimeInterval(EcologyEngine.maxLeadTime),
                         displayedComponents: [.date, .hourAndMinute]
@@ -912,7 +912,7 @@ struct BuildView: View {
                 VStack(spacing: 8) {
                     summaryRow("魚缸尺寸", "\(draft.tankSize.title)（\(draft.tankSize.capacity) 空間單位）")
                     summaryRow("空間使用", "\(EcologyEngine.percentText(report.loadRatio))（\(draft.fishCount) / \(draft.tankSize.capacity) 單位・最多 \(report.maxFishCount) 尾\(draft.species.title)）", highlight: draft.fishCount > report.maxFishCount)
-                    summaryRow("開缸日", AquariumSummary.dateTimeText(for: draft.setupDate))
+                    summaryRow("創建魚缸日", AquariumSummary.dateTimeText(for: draft.setupDate))
                     summaryRow("換水／保養日", AquariumSummary.maintenanceText(for: draft))
                     summaryRow("設備", draft.equipmentText)
                     summaryRow("背景照片", draft.hasPhotoBackdrop ? "有（自訂照片）" : "無")
@@ -928,9 +928,9 @@ struct BuildView: View {
 
     private func healthStatusText(overstocked: Bool) -> String {
         if overstocked {
-            return "魚太多，開缸前要再減 \(draft.fishCount - report.maxFishCount) 尾"
+            return "魚太多，創建魚缸前要再減 \(draft.fishCount - report.maxFishCount) 尾"
         }
-        return report.isBalanced ? "三項都過關，可以開缸！" : "三項都要 ≥ \(EcologyEngine.passThreshold) 才能開缸"
+        return report.isBalanced ? "三項都過關，可以創建魚缸！" : "三項都要 ≥ \(EcologyEngine.passThreshold) 才能創建魚缸"
     }
 
     private func meterRow(_ meter: EcologyMeter) -> some View {
@@ -999,7 +999,7 @@ struct BuildView: View {
                 Label("魚太多了", systemImage: "exclamationmark.triangle.fill")
                     .font(.footnote.weight(.bold))
                     .foregroundStyle(Theme.danger)
-                Text("「開缸」時會擋下：\(draft.tankSize.title)最多只能養 \(report.maxFishCount) 尾\(draft.species.title)，請先減少 \(excess) 尾，或換成更大的魚缸／更小的魚種。")
+                Text("「創建魚缸」時會擋下：\(draft.tankSize.title)最多只能養 \(report.maxFishCount) 尾\(draft.species.title)，請先減少 \(excess) 尾，或換成更大的魚缸／更小的魚種。")
                     .font(.footnote)
                     .foregroundStyle(Theme.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -1071,7 +1071,7 @@ struct BuildView: View {
                     )
             )
         } else {
-            Label("太完美了！這是一缸三星魚缸，直接開缸吧。", systemImage: "checkmark.seal.fill")
+            Label("太完美了！這是一缸三星魚缸，直接創建魚缸吧。", systemImage: "checkmark.seal.fill")
                 .font(.footnote.weight(.bold))
                 .foregroundStyle(Theme.aqua)
                 .padding(12)
@@ -1112,7 +1112,7 @@ struct BuildView: View {
         let overstocked = draft.fishCount > report.maxFishCount
         return HStack(spacing: 10) {
             VStack(alignment: .leading, spacing: 1) {
-                Text("生態評分・\(EcologyEngine.starText(report.stars))・\(overstocked ? "魚太多（多 \(draft.fishCount - report.maxFishCount) 尾）" : (report.isBalanced ? "可以開缸" : "還差 \(report.problems.count) 項"))")
+                Text("生態評分・\(EcologyEngine.starText(report.stars))・\(overstocked ? "魚太多（多 \(draft.fishCount - report.maxFishCount) 尾）" : (report.isBalanced ? "可以創建魚缸" : "還差 \(report.problems.count) 項"))")
                     .font(.caption2.weight(.bold))
                     .foregroundStyle(overstocked ? Theme.danger : (report.isBalanced ? Theme.aqua : Theme.coral))
                     .lineLimit(1)
@@ -1137,7 +1137,7 @@ struct BuildView: View {
             Button(action: openTapped) {
                 HStack(spacing: 6) {
                     Image(systemName: "sparkles")
-                    Text("開缸")
+                    Text("創建魚缸")
                         .font(.system(size: 16, weight: .heavy, design: .rounded))
                 }
                 .foregroundStyle(Theme.ink)
@@ -1234,14 +1234,14 @@ struct BuildView: View {
             )
         case .confirm:
             return Alert(
-                title: Text("確定要開缸嗎？"),
+                title: Text("確定要創建魚缸嗎？"),
                 message: Text(AquariumSummary.confirmationMessage(for: draft, report: report)),
-                primaryButton: .default(Text("確認開缸")) { confirmOpen() },
+                primaryButton: .default(Text("確認創建魚缸")) { confirmOpen() },
                 secondaryButton: .cancel(Text("再看看"))
             )
         case .success(_, _, let message):
             return Alert(
-                title: Text("開缸成功！🎉"),
+                title: Text("創建魚缸成功！🎉"),
                 message: Text(message),
                 primaryButton: .default(Text("太期待了")),
                 secondaryButton: .default(Text("再造一缸")) { resetDraft() }

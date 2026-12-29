@@ -14,7 +14,7 @@ final class AquariumValidatorTests: XCTestCase {
 
     private var now: Date { date(2026, 12, 29, 14, 0) }
 
-    /// 一份可以直接開缸的草稿：中型缸、孔雀魚 6 尾、26°C、基本設備全開、12/29 19:00 開缸。
+    /// 一份可以直接創建魚缸的草稿：中型缸、孔雀魚 6 尾、26°C、基本設備全開、12/29 19:00 創建魚缸。
     private func validDraft() -> AquariumDraft {
         AquariumDraft(
             tankName: "小藍的家",
@@ -158,7 +158,7 @@ final class AquariumValidatorTests: XCTestCase {
     }
 
     func testUnbalancedIsReportedBeforeDates() {
-        // 水質不足 + 開缸日已經過了：先回報水質不足（提醒先調好生態）。
+        // 水質不足 + 創建魚缸日已經過了：先回報水質不足（提醒先調好生態）。
         var draft = validDraft()
         draft.aerator = false
         draft.filter = false
@@ -175,7 +175,7 @@ final class AquariumValidatorTests: XCTestCase {
         XCTAssertEqual(validate(draft), .unbalanced([.oxygen]))
     }
 
-    // MARK: - 開缸日
+    // MARK: - 創建魚缸日
 
     func testSetupDateMustBeAtLeastOneHourLater() {
         var draft = validDraft()
@@ -308,7 +308,7 @@ final class AquariumValidatorTests: XCTestCase {
         XCTAssertTrue(note.contains("100"))
 
         XCTAssertEqual(AquariumIssue.missingName.title, "還差一個魚缸名字")
-        XCTAssertEqual(AquariumIssue.setupTooSoon.title, "開缸時間太近了")
+        XCTAssertEqual(AquariumIssue.setupTooSoon.title, "創建魚缸時間太近了")
         XCTAssertEqual(AquariumIssue.unbalanced([.oxygen]).title, "魚缸還沒準備好")
     }
 }

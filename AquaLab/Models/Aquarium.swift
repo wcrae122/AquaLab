@@ -302,7 +302,7 @@ struct AquariumDraft: Equatable, Codable {
     var livePlants: Bool
     /// 加熱棒：舒適度 +6。
     var heater: Bool
-    /// 開缸日與時間。
+    /// 創建魚缸日與時間。
     var setupDate: Date
     /// 換水／保養日（每天 00:00、由小到大）；空陣列 = 尚未安排。
     var maintenanceDates: [Date]
@@ -369,7 +369,7 @@ struct AquariumDraft: Equatable, Codable {
     var loadRatio: Double { EcologyEngine.loadRatio(tank: tankSize, species: species, count: fishCount) }
 }
 
-/// 已開缸的魚缸紀錄，會持久化在 UserDefaults，並顯示在「我的水族館」。
+/// 已創建魚缸的魚缸紀錄，會持久化在 UserDefaults，並顯示在「我的水族館」。
 struct AquariumRecord: Identifiable, Codable, Equatable {
     let id: UUID
     let createdAt: Date
@@ -389,7 +389,7 @@ struct AquariumRecord: Identifiable, Codable, Equatable {
     let maintenanceDates: [Date]
     let note: String
     let backdropPhotoData: Data?
-    /// 開缸當下的健檢結果（0–100）。
+    /// 創建魚缸當下的健檢結果（0–100）。
     let oxygen: Int
     let waterQuality: Int
     let comfort: Int

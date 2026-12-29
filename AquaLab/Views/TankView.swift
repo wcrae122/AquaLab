@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// 魚缸預覽需要的所有資訊（來自草稿或已開缸的紀錄）。
+/// 魚缸預覽需要的所有資訊（來自草稿或已創建魚缸的紀錄）。
 struct TankConfiguration: Equatable {
     var tankSize: TankSize
     var species: FishSpecies

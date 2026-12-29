@@ -4,7 +4,7 @@ import UIKit
 /// 展示 / 截圖用的啟動參數（只在 DEBUG 的截圖流程使用；不帶參數時完全不會生效）。
 ///
 /// 例如：
-/// - `-demoTab 1`：直接開到「UIKit 快速開缸」分頁
+/// - `-demoTab 1`：直接開到「UIKit 快速創建魚缸」分頁
 /// - `-demoPreset zen -demoScroll health`：套用範例魚缸並捲到魚缸健檢
 /// - `-demoAlert confirm`：自動跳出確認 alert
 /// - `-demoSeedHistory -demoHistory`：塞入範例紀錄並打開「我的水族館」
@@ -49,7 +49,7 @@ struct DemoLaunch {
 
         switch name {
         case "reef":
-            // 預設範例：中型缸、孔雀魚 8 尾、自然草原；可以開缸但只有 2★（少養兩隻就能拿三星）。
+            // 預設範例：中型缸、孔雀魚 8 尾、自然草原；可以創建魚缸但只有 2★（少養兩隻就能拿三星）。
             return AquariumDraft(
                 tankName: "小藍的家",
                 tankSize: .medium,

@@ -103,7 +103,7 @@ final class AquariumSummaryTests: XCTestCase {
         尺寸：中型缸（12 空間單位）｜主題：自然草原
         魚種：孔雀魚 × 8（空間使用 67%）
         環境：水溫 26.0°C・LED 亮度 80%・打氣石、過濾器、水草
-        開缸日：今天 15:30
+        創建魚缸日：今天 15:30
         換水／保養日：12月31日、1月2日（共 2 天）
         背景照片：無
         備註：三天換一次水
@@ -138,7 +138,7 @@ final class AquariumSummaryTests: XCTestCase {
         XCTAssertTrue(text.contains("尺寸：大型缸（24 空間單位）｜主題：日式枯山水"))
         XCTAssertTrue(text.contains("魚種：金魚 × 3（空間使用 25%）"))
         XCTAssertTrue(text.contains("環境：水溫 20.0°C・LED 亮度 70%・打氣石、過濾器、水草"))
-        XCTAssertTrue(text.contains("開缸日：明天 15:00"))
+        XCTAssertTrue(text.contains("創建魚缸日：明天 15:00"))
         XCTAssertTrue(text.contains("換水／保養日：尚未安排"))
         XCTAssertTrue(text.contains("背景照片：有"))
         XCTAssertFalse(text.contains("備註："))
@@ -157,7 +157,7 @@ final class AquariumSummaryTests: XCTestCase {
         🐠 小藍的家
         中型缸・自然草原・孔雀魚 × 8
         空間使用：67%（上限 12 尾）
-        開缸日：今天 15:30
+        創建魚缸日：今天 15:30
         換水／保養日：12月31日、1月2日（共 2 天）
         生態評分：87 分（★★☆）
         氧氣 84・水質 77・舒適度 100
@@ -172,9 +172,9 @@ final class AquariumSummaryTests: XCTestCase {
         let message = AquariumSummary.successMessage(for: record, tanks: 3, now: now, calendar: calendar)
 
         let expected = """
-        「小藍的家」開缸成功！🎉
+        「小藍的家」創建魚缸成功！🎉
         中型缸・自然草原・孔雀魚 × 8
-        開缸日：今天 15:30
+        創建魚缸日：今天 15:30
         換水／保養日：12月31日、1月2日（共 2 天）
         生態評分：87 分（★★☆）
         氧氣 84・水質 77・舒適度 100

@@ -18,13 +18,13 @@
 
 | 專案內檔案 | Kenney 原始檔 | 用途 |
 |---|---|---|
-| `tap.wav` | `Audio/select_003.ogg` | 選擇魚種／尺寸／主題、按下開缸 |
+| `tap.wav` | `Audio/select_003.ogg` | 選擇魚種／尺寸／主題、按下創建魚缸 |
 | `toggle.wav` | `Audio/toggle_002.ogg` | 切換設備開關、複製造景清單 |
-| `tick.wav` | `Audio/tick_004.ogg` | 調整魚隻數、水溫、亮度、快選開缸日 |
+| `tick.wav` | `Audio/tick_004.ogg` | 調整魚隻數、水溫、亮度、快選創建魚缸日 |
 | `bubble.wav` | `Audio/glass_004.ogg` | 隨機造景完成時的氣泡音效（魚缸抖一下） |
 | `splash.wav` | `Audio/drop_002.ogg` | 「換水」的水滴聲 |
 | `feed.wav` | `Audio/pluck_001.ogg` | 「餵食」時飼料落下 |
-| `success.wav` | `Audio/confirmation_002.ogg` | 開缸成功 |
+| `success.wav` | `Audio/confirmation_002.ogg` | 創建魚缸成功 |
 | `error.wav` | `Audio/error_007.ogg` | 魚太多、水質／氧氣／舒適度不足、日期不合格、餵太多 |
 | `pick.wav` | `Audio/pluck_002.ogg` | 「隨機造景」選定時 |
 

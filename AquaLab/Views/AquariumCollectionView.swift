@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// 「我的水族館」：已開缸魚缸的統計 + 列表。
+/// 「我的水族館」：已創建魚缸魚缸的統計 + 列表。
 struct AquariumCollectionView: View {
     @Environment(AquariumStore.self) private var store
     @Environment(\.dismiss) private var dismiss
@@ -42,7 +42,7 @@ struct AquariumCollectionView: View {
                 }
                 Button("取消", role: .cancel) {}
             } message: {
-                Text("清空後無法復原，開缸數、魚隻數與三星缸數也會一起歸零。")
+                Text("清空後無法復原，創建魚缸數、魚隻數與三星缸數也會一起歸零。")
             }
         }
     }
@@ -80,7 +80,7 @@ struct AquariumCollectionView: View {
                 Spacer()
             }
             HStack(spacing: 8) {
-                statTile(value: "\(store.totalTanks)", unit: "座", title: "已開缸")
+                statTile(value: "\(store.totalTanks)", unit: "座", title: "已創建魚缸")
                 statTile(value: "\(store.totalFish)", unit: "尾", title: "共養魚隻")
                 statTile(value: "\(store.threeStarTanks)", unit: "座", title: "三星魚缸")
             }
@@ -147,7 +147,7 @@ struct AquariumCollectionView: View {
             Text("我的水族館還空空的")
                 .font(.system(.title3, design: .rounded).weight(.bold))
                 .foregroundStyle(Theme.textPrimary)
-            Text("回造景頁設計一座魚缸，通過三項生態指標後按「開缸」，就會收藏到這裡。")
+            Text("回造景頁設計一座魚缸，通過三項生態指標後按「創建魚缸」，就會收藏到這裡。")
                 .font(.subheadline)
                 .foregroundStyle(Theme.textSecondary)
                 .multilineTextAlignment(.center)
@@ -173,7 +173,7 @@ struct AquariumCollectionView: View {
     }
 }
 
-/// 單座已開缸的魚缸：靜態縮圖 + 文字摘要 + 星等。
+/// 單座已創建魚缸的魚缸：靜態縮圖 + 文字摘要 + 星等。
 struct AquariumRow: View {
     let record: AquariumRecord
 
@@ -202,7 +202,7 @@ struct AquariumRow: View {
                     .foregroundStyle(Theme.textSecondary.opacity(0.9))
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
-                Text("開缸：\(AquariumSummary.dateTimeText(for: record.setupDate, now: record.createdAt))")
+                Text("創建魚缸：\(AquariumSummary.dateTimeText(for: record.setupDate, now: record.createdAt))")
                     .font(.caption2)
                     .foregroundStyle(Theme.textTertiary)
                     .lineLimit(1)

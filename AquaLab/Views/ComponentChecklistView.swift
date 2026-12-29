@@ -17,11 +17,11 @@ struct ComponentChecklistView: View {
                     )
                     section(
                         title: "UIKit 元件",
-                        subtitle: "「快速開缸」分頁",
+                        subtitle: "「快速創建魚缸」分頁",
                         tint: Theme.gold,
                         items: ComponentCatalog.uiKit
                     )
-                    Text("兩組元件共用同一份魚缸、魚種與主題清單、生態引擎（EcologyEngine）、開缸驗證與水族館。")
+                    Text("兩組元件共用同一份魚缸、魚種與主題清單、生態引擎（EcologyEngine）、創建魚缸驗證與水族館。")
                         .font(.caption)
                         .foregroundStyle(Theme.textTertiary)
                         .padding(.horizontal, 4)

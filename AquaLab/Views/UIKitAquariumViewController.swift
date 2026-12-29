@@ -1,7 +1,7 @@
 import UIKit
 
-/// 「UIKit 快速開缸」分頁：整個表單都用 UIKit 元件寫成（沒有 SwiftUI 控制項），
-/// 但共用同一份魚缸／魚種／主題清單、生態引擎、開缸驗證與水族館。
+/// 「UIKit 快速創建魚缸」分頁：整個表單都用 UIKit 元件寫成（沒有 SwiftUI 控制項），
+/// 但共用同一份魚缸／魚種／主題清單、生態引擎、創建魚缸驗證與水族館。
 ///
 /// 涵蓋的 UIKit 輸入元件：
 /// UITextField、Pop Up Button（魚種）、Pull Down Button（造景主題）、UISegmentedControl、UISlider、UISwitch、
@@ -142,7 +142,7 @@ final class UIKitAquariumViewController: UIViewController {
 
     private func buildForm() {
         let titleLabel = UILabel()
-        titleLabel.text = "快速開缸"
+        titleLabel.text = "快速創建魚缸"
         titleLabel.font = .systemFont(ofSize: 28, weight: .heavy)
         titleLabel.textColor = Theme.UI.textPrimary
         contentStack.addArrangedSubview(titleLabel)
@@ -490,7 +490,7 @@ final class UIKitAquariumViewController: UIViewController {
         refreshEcology()
     }
 
-    // MARK: 開缸日（UIDatePicker）
+    // MARK: 創建魚缸日（UIDatePicker）
 
     private func makeSetupRow() -> UIView {
         let now = Date()
@@ -504,7 +504,7 @@ final class UIKitAquariumViewController: UIViewController {
         setupPicker.overrideUserInterfaceStyle = .dark
         setupPicker.addTarget(self, action: #selector(setupChanged), for: .valueChanged)
         setupPicker.accessibilityIdentifier = "uikit.setupPicker"
-        setupPicker.accessibilityLabel = "開缸日"
+        setupPicker.accessibilityLabel = "創建魚缸日"
         setupPicker.setContentHuggingPriority(.required, for: .horizontal)
         setupPicker.setContentCompressionResistancePriority(.required, for: .horizontal)
 
@@ -514,11 +514,11 @@ final class UIKitAquariumViewController: UIViewController {
         pickerRow.alignment = .center
         pickerRow.spacing = 8
 
-        return verticalRow(caption: "開缸日", control: pickerRow)
+        return verticalRow(caption: "創建魚缸日", control: pickerRow)
     }
 
     @objc private func setupChanged() {
-        // 開缸日只影響驗證，不打亂正在輸入的內容。
+        // 創建魚缸日只影響驗證，不打亂正在輸入的內容。
     }
 
     // MARK: 照顧備註（UITextView）
@@ -618,7 +618,7 @@ final class UIKitAquariumViewController: UIViewController {
         ecoCard.layer.borderColor = Theme.UI.hairline.cgColor
 
         var config = UIButton.Configuration.filled()
-        config.title = "開缸"
+        config.title = "創建魚缸"
         config.image = UIImage(systemName: "sparkles")
         config.imagePadding = 8
         config.baseBackgroundColor = Theme.UI.aqua
@@ -676,7 +676,7 @@ final class UIKitAquariumViewController: UIViewController {
             ecoHintLabel.text = "魚太多・超過容量 \(draft.fishCount - report.maxFishCount) 尾"
             ecoHintLabel.textColor = Theme.UI.danger
         } else if report.isBalanced {
-            ecoHintLabel.text = report.stars == 3 ? "三星魚缸・可以開缸" : "可以開缸"
+            ecoHintLabel.text = report.stars == 3 ? "三星魚缸・可以創建魚缸" : "可以創建魚缸"
             ecoHintLabel.textColor = Theme.UI.aqua
         } else {
             let names = report.problems.map { "\($0.title) \(report.value(for: $0))" }.joined(separator: "、")
@@ -717,12 +717,12 @@ final class UIKitAquariumViewController: UIViewController {
 
         SoundPlayer.shared.play(.tap)
         let confirm = UIAlertController(
-            title: "確定要開缸嗎？",
+            title: "確定要創建魚缸嗎？",
             message: AquariumSummary.confirmationMessage(for: draft, report: report),
             preferredStyle: .alert
         )
         confirm.addAction(UIAlertAction(title: "再看看", style: .cancel))
-        confirm.addAction(UIAlertAction(title: "確認開缸", style: .default) { [weak self] _ in
+        confirm.addAction(UIAlertAction(title: "確認創建魚缸", style: .default) { [weak self] _ in
             self?.placeOrder(draft: draft, report: report)
         })
         present(confirm, animated: true)
@@ -735,7 +735,7 @@ final class UIKitAquariumViewController: UIViewController {
         UINotificationFeedbackGenerator().notificationOccurred(.success)
 
         let done = UIAlertController(
-            title: "開缸成功！🎉",
+            title: "創建魚缸成功！🎉",
             message: AquariumSummary.successMessage(for: record, tanks: tanks),
             preferredStyle: .alert
         )

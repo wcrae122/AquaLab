@@ -210,7 +210,7 @@ final class AquariumStoreTests: XCTestCase {
         XCTAssertEqual(record.maintenanceDates, [date(2026, 12, 31, 0, 0), date(2027, 1, 2, 0, 0)], "換水日要由小到大")
         XCTAssertEqual(record.backdropPhotoData, photo)
 
-        // 開缸當下的健檢數字：氧氣 92−9=83、水質 82−6=76、舒適度 100（加熱棒＋水草）→ 86 分 2★。
+        // 創建魚缸當下的健檢數字：氧氣 92−9=83、水質 82−6=76、舒適度 100（加熱棒＋水草）→ 86 分 2★。
         XCTAssertEqual(record.oxygen, 83)
         XCTAssertEqual(record.waterQuality, 76)
         XCTAssertEqual(record.comfort, 100)

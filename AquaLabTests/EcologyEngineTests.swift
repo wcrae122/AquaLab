@@ -2,7 +2,7 @@ import XCTest
 @testable import AquaLab
 
 final class EcologyEngineTests: XCTestCase {
-    /// 中型缸、孔雀魚 8 尾、26°C、打氣石＋過濾器＋水草、沒開加熱棒：可以開缸但只有 2★。
+    /// 中型缸、孔雀魚 8 尾、26°C、打氣石＋過濾器＋水草、沒開加熱棒：可以創建魚缸但只有 2★。
     private func defaultReport() -> EcologyReport {
         EcologyEngine.report(tank: .medium, species: .guppy, fishCount: 8, waterTemperature: 26.0, aerator: true, filter: true, livePlants: true, heater: false)
     }

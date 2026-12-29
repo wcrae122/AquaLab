@@ -1,6 +1,6 @@
 import Foundation
 
-/// 開缸前可能遇到的問題，每一種都對應一個提醒 alert。
+/// 創建魚缸前可能遇到的問題，每一種都對應一個提醒 alert。
 enum AquariumIssue: Equatable {
     case missingName
     case nameTooLong
@@ -19,17 +19,17 @@ enum AquariumIssue: Equatable {
         case .noFish: return "魚缸裡還沒有魚"
         case .overstocked: return "魚太多了！"
         case .unbalanced: return "魚缸還沒準備好"
-        case .setupTooSoon: return "開缸時間太近了"
-        case .setupTooFar: return "開缸日太遠了"
+        case .setupTooSoon: return "創建魚缸時間太近了"
+        case .setupTooFar: return "創建魚缸日太遠了"
         case .maintenanceTooFar: return "保養日太遠了"
         case .noteTooLong: return "備註太長了"
         }
     }
 }
 
-/// 開缸驗證：名稱、魚隻數量與容量、生態平衡、開缸日、換水日、備註長度。
+/// 創建魚缸驗證：名稱、魚隻數量與容量、生態平衡、創建魚缸日、換水日、備註長度。
 enum AquariumValidator {
-    /// 回傳第一個發現的問題；nil 代表可以開缸。
+    /// 回傳第一個發現的問題；nil 代表可以創建魚缸。
     static func validate(_ draft: AquariumDraft, now: Date = Date(), calendar: Calendar = .current) -> AquariumIssue? {
         let name = draft.trimmedName
         if name.isEmpty {
@@ -92,9 +92,9 @@ enum AquariumValidator {
             }
             return lines.joined(separator: "\n")
         case .setupTooSoon:
-            return "開缸日至少要在 \(Int(EcologyEngine.minLeadTime / 3_600)) 小時之後，讓水質先穩定下來。"
+            return "創建魚缸日至少要在 \(Int(EcologyEngine.minLeadTime / 3_600)) 小時之後，讓水質先穩定下來。"
         case .setupTooFar:
-            return "最多只能預約 \(EcologyEngine.maxLeadDays) 天內開缸。"
+            return "最多只能預約 \(EcologyEngine.maxLeadDays) 天內創建魚缸。"
         case .maintenanceTooFar:
             return "換水／保養日最多只能安排在 \(EcologyEngine.maxLeadDays) 天內。"
         case .noteTooLong:

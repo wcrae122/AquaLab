@@ -30,7 +30,7 @@ struct EcologyReport: Equatable {
     let comfort: Int
     /// 三項平均（四捨五入）。
     let score: Int
-    /// 0 = 尚未平衡（三項沒有全部 ≥ 70，不能開缸）；1–3 星。
+    /// 0 = 尚未平衡（三項沒有全部 ≥ 70，不能創建魚缸）；1–3 星。
     let stars: Int
     /// 魚隻數 × 每尾空間 ÷ 容量；大於 1 代表超量。
     let loadRatio: Double
@@ -91,7 +91,7 @@ enum EcologyEngine {
     static let maxMaintenanceDays = 7
     static let maxTankNameLength = 14
     static let maxNoteLength = 100
-    /// 開缸日至少要在 1 小時之後。
+    /// 創建魚缸日至少要在 1 小時之後。
     static let minLeadTime: TimeInterval = 60 * 60
     /// 最多預約 30 天內。
     static let maxLeadDays = 30

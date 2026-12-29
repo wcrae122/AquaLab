@@ -3,12 +3,12 @@
 > 對應「彼得潘的 999 道 SwiftUI / UIKit / Flutter / Jetpack Compose App 謎題」**#233 結合各種輸入元件 & 顯示 alert 的 SwiftUI / UIKit / Flutter App**。
 > 題目要求：用 SwiftUI / UIKit / Flutter 開發一個結合各種輸入元件和顯示 alert 的 App，**使用的輸入元件愈多愈好**。
 
-AquaLab 是一個**會動的魚缸設計遊戲**：挑魚缸尺寸、魚種與造景主題，放魚、調水溫、開設備、選 LED 顏色、貼背景照片、排換水日——正中央的魚缸會**真的游魚、冒氣泡、搖水草、透光線**。沒有價錢、沒有卡片，改成「**魚缸健檢**」：氧氣、水質、舒適度三條 0–100 的即時指標，**三條都 ≥ 70 才能開缸**，開缸後依平均分與空間使用率給 ★–★★★。開缸後還可以「餵食」「換水」跟魚互動，最後收藏到「我的水族館」。
+AquaLab 是一個**會動的魚缸設計遊戲**：挑魚缸尺寸、魚種與造景主題，放魚、調水溫、開設備、選 LED 顏色、貼背景照片、排換水日——正中央的魚缸會**真的游魚、冒氣泡、搖水草、透光線**。沒有價錢、沒有卡片，改成「**魚缸健檢**」：氧氣、水質、舒適度三條 0–100 的即時指標，**三條都 ≥ 70 才能創建魚缸**，創建魚缸後依平均分與空間使用率給 ★–★★★。創建魚缸後還可以「餵食」「換水」跟魚互動，最後收藏到「我的水族館」。
 
 App 分成兩個分頁：
 
 - **造景**：SwiftUI 主流程，把題目列出的 **12 種 SwiftUI 輸入元件**全部放進同一條動線。
-- **快速開缸**：同一份魚缸／魚種／主題清單與生態引擎，改用純 UIKit（`UIViewController` + 手寫 Auto Layout）做出第二條表單，涵蓋題目列出的 **11 種 UIKit 輸入元件**。
+- **快速創建魚缸**：同一份魚缸／魚種／主題清單與生態引擎，改用純 UIKit（`UIViewController` + 手寫 Auto Layout）做出第二條表單，涵蓋題目列出的 **11 種 UIKit 輸入元件**。
 
 ## 畫面截圖
 
@@ -22,7 +22,7 @@ App 分成兩個分頁：
 |---|---|---|
 | <img src="docs/screenshots/04-neon.png" width="240"> | <img src="docs/screenshots/05-residents.png" width="240"> | <img src="docs/screenshots/06-environment.png" width="240"> |
 
-| LED 顏色（ColorPicker）與背景照片（PhotoPicker） | 開缸日（DatePicker）＋換水日（MultiDatePicker） | 魚缸健檢：三條指標與三星提示 |
+| LED 顏色（ColorPicker）與背景照片（PhotoPicker） | 創建魚缸日（DatePicker）＋換水日（MultiDatePicker） | 魚缸健檢：三條指標與三星提示 |
 |---|---|---|
 | <img src="docs/screenshots/07-light.png" width="240"> | <img src="docs/screenshots/08-schedule.png" width="240"> | <img src="docs/screenshots/09-health.png" width="240"> |
 
@@ -30,7 +30,7 @@ App 分成兩個分頁：
 |---|---|---|
 | <img src="docs/screenshots/10-feed.png" width="240"> | <img src="docs/screenshots/11-unbalanced-alert.png" width="240"> | <img src="docs/screenshots/12-overstocked-alert.png" width="240"> |
 
-| 開缸前確認 alert | 開缸成功 alert（三星） | 快速開缸（純 UIKit 表單） |
+| 創建魚缸前確認 alert | 創建魚缸成功 alert（三星） | 快速創建魚缸（純 UIKit 表單） |
 |---|---|---|
 | <img src="docs/screenshots/13-confirm-alert.png" width="240"> | <img src="docs/screenshots/14-success-alert.png" width="240"> | <img src="docs/screenshots/15-uikit-form.png" width="240"> |
 
@@ -54,28 +54,28 @@ App 右上角的「元件一覽」按鈕（`ComponentChecklistView`）也會列�
 | `Slider` | 水溫 18–30°C（每格 0.5°C，影響舒適度）與 LED 燈光亮度 20–100%（每格 10%，讓魚缸忽明忽暗） |
 | `Toggle`（Switch） | 打氣石（氧氣 +24、冒氣泡）、過濾器（水質 +24、氧氣 +14）、水草（氧氣 +10／水質 +12、會搖擺）、加熱棒（舒適度 +6、會發光） |
 | `Picker` | 魚缸尺寸（`.segmented`：小型缸／中型缸／大型缸）、魚種（`.menu`：5 種）、造景主題（`.menu`：自然草原／日式枯山水／沉船秘境／霓虹礁岩） |
-| `DatePicker` | 開缸日與時間（1 小時後～30 天內），另有「今晚 8 點／明天 10:00／3 天後 10:00」快選 |
+| `DatePicker` | 創建魚缸日與時間（1 小時後～30 天內），另有「今晚 8 點／明天 10:00／3 天後 10:00」快選 |
 | `MultiDatePicker` | 「換水／保養日」：在日曆上勾今天起 30 天內要換水的日子（最多 7 天），摘要與水族館都會列出照顧行程 |
-| `Stepper` | 魚隻數量 1–24 尾；**超過魚缸容量時卡片先提醒，按「開缸」再由 alert 擋下** |
+| `Stepper` | 魚隻數量 1–24 尾；**超過魚缸容量時卡片先提醒，按「創建魚缸」再由 alert 擋下** |
 | `TextEditor` | 照顧備註，最多 100 個字並顯示字數 |
 | `contextMenu` | 長按魚缸或魚缸健檢：複製造景清單、隨機造景（保證合格）、清空重設 |
-| `alert` | 魚太多、水質／氧氣／舒適度未達 70（附教練建議）、名稱或日期不合格、開缸確認、開缸成功（含星等）、餵太多的提醒 |
+| `alert` | 魚太多、水質／氧氣／舒適度未達 70（附教練建議）、名稱或日期不合格、創建魚缸確認、創建魚缸成功（含星等）、餵太多的提醒 |
 | `PhotoPicker` | `PhotosPicker` 從相簿挑一張背景照片貼在魚缸玻璃後面（可換一張或移除），縮成 256 px 並存進水族館 |
 | `ColorPicker` | LED 燈光顏色：整缸水色、光暈、光線與霓虹礁岩的珊瑚都會跟著這個顏色發光 |
 
-### UIKit 元件（快速開缸分頁）— 11 / 11
+### UIKit 元件（快速創建魚缸分頁）— 11 / 11
 
 | 題目元件 | 在 AquaLab 的用途 |
 |---|---|
-| `UIButton` | 「開缸」主要按鈕（`UIButton.Configuration`），以及 alert 裡的「再造一缸」重設流程 |
+| `UIButton` | 「創建魚缸」主要按鈕（`UIButton.Configuration`），以及 alert 裡的「再造一缸」重設流程 |
 | `UITextField` | 魚缸名稱輸入（最多 14 字），深海藍圓角外框、左側圖示、清除按鈕與完成鍵 |
 | `UISlider` | 水溫滑桿 18–30°C，拖曳時即時顯示，放開後自動對齊 0.5°C |
 | `UISwitch` | 打氣石開關（氧氣 +24）；切換後下方「生態預估」分數、星等與提示即時更新 |
 | `UISegmentedControl` | 魚缸尺寸：小型缸／中型缸／大型缸，選取色為水藍 |
-| `UIDatePicker` | 開缸日與時間（`.compact` 樣式），最早 1 小時後、最晚 30 天內 |
+| `UIDatePicker` | 創建魚缸日與時間（`.compact` 樣式），最早 1 小時後、最晚 30 天內 |
 | `UITextView` | 照顧備註，含 placeholder、字數計數與 100 字上限 |
 | `UIStepper` | 魚隻數量 1–24 尾，旁邊同步顯示尾數與容量提示 |
-| `UIAlertController` | 魚太多、水質／氧氣／舒適度不足（附教練建議）、開缸確認、開缸成功 |
+| `UIAlertController` | 魚太多、水質／氧氣／舒適度不足（附教練建議）、創建魚缸確認、創建魚缸成功 |
 | `Pull Down Button` | 造景主題選單：`UIButton` + `UIMenu`，選完手動更新按鈕標題 |
 | `Pop Up Button` | 魚種選單：`UIButton` + `UIMenu` + `changesSelectionAsPrimaryAction = true`，選取後按鈕標題自動同步 |
 
@@ -89,12 +89,12 @@ UIKit 分頁的畫面完全由 `UIKitAquariumViewController` 以程式碼建立�
 2. **魚缸與居民**：`Picker` 選魚缸尺寸、魚種（孔雀魚、日光燈、金魚、小丑魚、清潔蝦）與造景主題（自然草原、日式枯山水、沉船秘境、霓虹礁岩），`Stepper` 加魚。
 3. **環境與設備**：`Slider` 調水溫與 LED 亮度，`Toggle` 開關打氣石、過濾器、水草、加熱棒。
 4. **LED 顏色與背景照片**：`ColorPicker` 調 LED 燈色（預設水藍），`PhotosPicker` 選背景照片（預設無，範例「枯山水」「霓虹礁岩」用了內建的黃昏插畫當背景）。
-5. **開缸日與換水日**：`DatePicker` 選開缸時間，`MultiDatePicker` 勾換水日（最多 7 天）。
+5. **創建魚缸日與換水日**：`DatePicker` 選創建魚缸時間，`MultiDatePicker` 勾換水日（最多 7 天）。
 6. **照顧備註**：`TextEditor`（最多 100 字）。
 7. **魚缸健檢**：三條指標＋平均分＋星等＋容量資訊＋教練建議／三星提示。
-8. **開缸**：驗證失敗 → 提醒 alert；通過 → 確認 alert → 成功 alert，並收藏進「我的水族館」。
+8. **創建魚缸**：驗證失敗 → 提醒 alert；通過 → 確認 alert → 成功 alert，並收藏進「我的水族館」。
 9. **互動**：魚缸下方「餵食」讓飼料落下、魚群游過來搶食、冒出愛心、飽足度 +20%；飽足度 100% 再餵 → alert「吃太飽了！」；「換水」把飽足度歸零並灑出閃亮水花。
-10. **隨機造景**：長按魚缸或健檢 → 「隨機造景」由 `ScapeRandomizer` 骰出尺寸、魚種、主題、魚隻數（容量 30%–85%）、水溫（理想值 ±0.5°C）、亮度與 LED 顏色，並自動開好打氣石、過濾器、水草——**保證骰出可以直接開缸的魚缸**。
+10. **隨機造景**：長按魚缸或健檢 → 「隨機造景」由 `ScapeRandomizer` 骰出尺寸、魚種、主題、魚隻數（容量 30%–85%）、水溫（理想值 ±0.5°C）、亮度與 LED 顏色，並自動開好打氣石、過濾器、水草——**保證骰出可以直接創建魚缸的魚缸**。
 
 ### 生態平衡公式（`EcologyEngine`）
 
@@ -121,10 +121,10 @@ UIKit 分頁的畫面完全由 `UIKitAquariumViewController` 以程式碼建立�
 | 清潔蝦 | 0.5 | 0.5 | 0.25 | 25.5°C | 自帶水質 +16、氧氣 +8 的清潔小幫手 |
 
 - **容量**：魚缸容量 6／12／24 空間單位；魚隻數 × 每尾空間 > 容量就是「魚太多」。圖鑑：小缸最多 6 尾孔雀魚或 3 尾金魚；大缸最多 24 尾孔雀魚、12 尾金魚、16 尾小丑魚。
-- **預設值**：中型缸、孔雀魚 8 尾、自然草原、26°C、80%、打氣石＋過濾器＋水草 → 氧氣 84、水質 77、舒適度 100 → **87 分 ★★☆**，可以開缸，但少養兩隻（6 尾）就變 88 分 ★★★：故意留一點「再調一下」的空間。
+- **預設值**：中型缸、孔雀魚 8 尾、自然草原、26°C、80%、打氣石＋過濾器＋水草 → 氧氣 84、水質 77、舒適度 100 → **87 分 ★★☆**，可以創建魚缸，但少養兩隻（6 尾）就變 88 分 ★★★：故意留一點「再調一下」的空間。
 - **教練建議**（`EcologyEngine.tips`）：哪條指標沒過，就針對「現在沒開的設備、魚隻數、水溫、魚缸大小」給具體建議，例如「打開「打氣石」：氧氣 +24，魚缸裡還會冒出氣泡」「把水溫調到 26.0°C：這是孔雀魚最舒服的溫度」「換成清潔蝦：自帶水質 +16，或減少魚隻」。
 - **三星提示**（`threeStarTips`）：三項都過了但只有 2★ 時，告訴你還差「空間使用率 ≤ 75%」還是「平均分 ≥ 88」。
-- **驗證順序**（`AquariumValidator`）：魚缸名稱 → 魚隻數（至少 1 尾）→ 容量（魚太多，會算出最多能養幾尾）→ 生態平衡（列出沒過的指標＋教練建議）→ 開缸日（1 小時後～30 天內）→ 換水日（30 天內）→ 備註長度（100 字）。
+- **驗證順序**（`AquariumValidator`）：魚缸名稱 → 魚隻數（至少 1 尾）→ 容量（魚太多，會算出最多能養幾尾）→ 生態平衡（列出沒過的指標＋教練建議）→ 創建魚缸日（1 小時後～30 天內）→ 換水日（30 天內）→ 備註長度（100 字）。
 
 ### 魚缸是怎麼畫的（`TankView`）
 
@@ -142,8 +142,8 @@ UIKit 分頁的畫面完全由 `UIKitAquariumViewController` 以程式碼建立�
 
 ### 我的水族館（`AquariumCollectionView`）
 
-- 「水族館履歷」統計卡：已開缸座數、共養魚隻數、三星魚缸數。
-- 每座魚缸是縮小版靜態魚缸＋名稱、尺寸／主題、魚種 × 數量、空間使用率、開缸日、換水日、星等與分數；長按可拆掉，右上「清空」有 `confirmationDialog` 二次確認（最多保留 30 座，`UserDefaults` 持久化）。
+- 「水族館履歷」統計卡：已創建魚缸座數、共養魚隻數、三星魚缸數。
+- 每座魚缸是縮小版靜態魚缸＋名稱、尺寸／主題、魚種 × 數量、空間使用率、創建魚缸日、換水日、星等與分數；長按可拆掉，右上「清空」有 `confirmationDialog` 二次確認（最多保留 30 座，`UserDefaults` 持久化）。
 - 空狀態有魚圖示與「去造景」按鈕。
 
 ### 設計與配色
@@ -194,9 +194,9 @@ xcodebuild test -project AquaLab.xcodeproj -scheme AquaLab \
 `AquaLabTests/` 涵蓋 7 個測試檔、**92 個測試**（在 iPhone 18 Pro 模擬器上全數通過）：
 
 - `EcologyEngineTests`（24）：預設缸 87 分 ★★☆、孔雀魚 6 尾 → ★★★、大型缸金魚 3 尾 → ★★★、三項都過但 77 分 → ★☆☆、空間 100% 不能拿三星、三星提示內容、沒開設備／只缺打氣石／水溫太高等未達標情境、夾值與對齊（水溫、亮度、魚隻數）、魚種特性（清潔蝦加成、金魚高污染、小丑魚怕冷）、容量表、文字格式與教練建議。
-- `AquariumValidatorTests`（21）：名稱必填與長度、魚隻數 0、各魚種 × 魚缸的容量上限與訊息、生態不平衡的問題清單與教練建議、開缸日 1 小時／30 天邊界、換水日 30 天邊界、備註長度、回報順序。
+- `AquariumValidatorTests`（21）：名稱必填與長度、魚隻數 0、各魚種 × 魚缸的容量上限與訊息、生態不平衡的問題清單與教練建議、創建魚缸日 1 小時／30 天邊界、換水日 30 天邊界、備註長度、回報順序。
 - `AquariumSummaryTests`（12）：日期時間文字、換水日清單、健檢文字、完整造景清單、確認與成功 alert 訊息。
-- `ScapeRandomizerTests`（5）：以可重現的亂數種子驗證 300 次隨機造景都**平衡、落在理想水溫 ±0.5°C、可以直接開缸**，一定開好基本設備、保留名稱／開缸日／換水日／備註／背景照片、同種子結果一致。
+- `ScapeRandomizerTests`（5）：以可重現的亂數種子驗證 300 次隨機造景都**平衡、落在理想水溫 ±0.5°C、可以直接創建魚缸**，一定開好基本設備、保留名稱／創建魚缸日／換水日／備註／背景照片、同種子結果一致。
 - `AquariumStoreTests`（11）：新增回傳累計座數、最新在最前、跨實例持久化、最多 30 座、刪除、清空、壞資料回退、三星缸統計、紀錄欄位與健檢數字快照。
 - `AquariumCatalogTests`（10）：魚缸尺寸（容量與緩衝）、5 種魚與 4 種主題的設定、預設草稿是 87 分 ★★☆、SwiftUI 12 項與 UIKit 11 項元件檢核清單。
 - `PhotoStickerTests`（9）：大圖縮成 256 px JPEG、直圖保持比例、小圖不放大、透明圖存成 PNG、壞資料回傳 nil、`TankTint` 混色與 LED 色票、亮度換算。
@@ -219,7 +219,7 @@ AquaLab/
 │  │  └─ ComponentCatalog.swift  「輸入元件一覽」清單資料
 │  ├─ Logic/
 │  │  ├─ EcologyEngine.swift     氧氣／水質／舒適度、星等、夾值對齊、教練建議（純邏輯）
-│  │  ├─ AquariumValidator.swift 開缸驗證與 AquariumIssue 訊息
+│  │  ├─ AquariumValidator.swift 創建魚缸驗證與 AquariumIssue 訊息
 │  │  ├─ AquariumSummary.swift   日期文字、造景清單、確認與成功訊息
 │  │  └─ ScapeRandomizer.swift   隨機造景（保證合格）
 │  ├─ State/
@@ -231,7 +231,7 @@ AquaLab/
 │  │  ├─ PhotoSticker.swift      PhotosPicker 照片縮圖與壓縮
 │  │  └─ DemoLaunch.swift        DEBUG 展示模式啟動參數 + 截圖用範例資料
 │  ├─ Views/
-│  │  ├─ RootView.swift          TabView（造景／快速開缸）
+│  │  ├─ RootView.swift          TabView（造景／快速創建魚缸）
 │  │  ├─ BuildView.swift         造景頁（所有 SwiftUI 輸入元件、餵食／換水互動、魚缸健檢、完整 alert 流程）
 │  │  ├─ TankView.swift          Canvas + TimelineView 的即時魚缸
 │  │  ├─ SectionCard.swift       造景頁卡片容器
@@ -255,7 +255,7 @@ AquaLab/
 
 | 啟動參數 | 效果 |
 |---|---|
-| `-demoTab 1` | 直接開到「快速開缸」分頁 |
+| `-demoTab 1` | 直接開到「快速創建魚缸」分頁 |
 | `-demoPreset reef` / `zen` / `neon` | 套用範例魚缸（reef：小藍的家 87 分 ★★☆；zen：枯山水・靜 91 分 ★★★＋背景照片；neon：霓虹礁岩 86 分 ★★☆） |
 | `-demoScroll residents`（或 `environment`、`light`、`schedule`、`health`…） | 捲到指定卡片 |
 | `-demoAlert confirm` / `unbalanced` / `overstocked` / `missingName` / `feed` / `overfed` / `success` | 自動跳出對應的 alert，或觸發一次餵食 |

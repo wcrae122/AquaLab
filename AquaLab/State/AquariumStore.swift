@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-/// 「我的水族館」：已開缸魚缸的持久化儲存（UserDefaults）。
+/// 「我的水族館」：已創建魚缸魚缸的持久化儲存（UserDefaults）。
 @Observable
 final class AquariumStore {
     private(set) var records: [AquariumRecord] = []
@@ -19,7 +19,7 @@ final class AquariumStore {
         load()
     }
 
-    /// 已開缸的魚缸數。
+    /// 已創建魚缸的魚缸數。
     var totalTanks: Int { records.count }
 
     /// 累計養了幾尾魚。
@@ -32,7 +32,7 @@ final class AquariumStore {
         records.filter { $0.stars == 3 }.count
     }
 
-    /// 再加一座魚缸（最新的放最前面），回傳更新後的累計開缸數。
+    /// 再加一座魚缸（最新的放最前面），回傳更新後的累計創建魚缸數。
     @discardableResult
     func add(_ record: AquariumRecord) -> Int {
         records.insert(record, at: 0)

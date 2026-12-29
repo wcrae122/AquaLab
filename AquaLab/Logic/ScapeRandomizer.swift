@@ -1,8 +1,8 @@
 import Foundation
 
 /// 隨機造景：骰出魚缸尺寸、魚種、造景主題、魚隻數、水溫、LED 亮度與顏色，
-/// 並自動開好打氣石、過濾器與水草，保證骰出來的魚缸一定通過生態平衡、可以直接開缸。
-/// 保留魚缸名稱、開缸日、換水日、備註與背景照片。
+/// 並自動開好打氣石、過濾器與水草，保證骰出來的魚缸一定通過生態平衡、可以直接創建魚缸。
+/// 保留魚缸名稱、創建魚缸日、換水日、備註與背景照片。
 enum ScapeRandomizer {
     static func randomize(_ draft: AquariumDraft, using generator: inout some RandomNumberGenerator) -> AquariumDraft {
         var result = draft

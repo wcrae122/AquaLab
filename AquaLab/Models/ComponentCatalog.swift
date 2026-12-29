@@ -40,7 +40,7 @@ enum ComponentCatalog {
         ComponentItem(
             id: "swiftui.datepicker",
             name: "DatePicker",
-            usage: "開缸日與時間（1 小時後～30 天內），另有「今晚 8 點／明天 10:00／3 天後 10:00」快選。"
+            usage: "創建魚缸日與時間（1 小時後～30 天內），另有「今晚 8 點／明天 10:00／3 天後 10:00」快選。"
         ),
         ComponentItem(
             id: "swiftui.multidatepicker",
@@ -50,7 +50,7 @@ enum ComponentCatalog {
         ComponentItem(
             id: "swiftui.stepper",
             name: "Stepper",
-            usage: "魚隻數量 1–24 尾；超過魚缸容量時卡片先提醒，按「開缸」再由 alert 擋下。"
+            usage: "魚隻數量 1–24 尾；超過魚缸容量時卡片先提醒，按「創建魚缸」再由 alert 擋下。"
         ),
         ComponentItem(
             id: "swiftui.texteditor",
@@ -65,7 +65,7 @@ enum ComponentCatalog {
         ComponentItem(
             id: "swiftui.alert",
             name: "alert",
-            usage: "魚太多、水質／氧氣／舒適度未達 70（附教練建議）、名稱或日期不合格、開缸確認、開缸成功、餵太多的提醒。"
+            usage: "魚太多、水質／氧氣／舒適度未達 70（附教練建議）、名稱或日期不合格、創建魚缸確認、創建魚缸成功、餵太多的提醒。"
         ),
         ComponentItem(
             id: "swiftui.photopicker",
@@ -83,7 +83,7 @@ enum ComponentCatalog {
         ComponentItem(
             id: "uikit.uibutton",
             name: "UIButton",
-            usage: "「開缸」主要按鈕，以及成功提示裡的「再造一缸」重設流程。"
+            usage: "「創建魚缸」主要按鈕，以及成功提示裡的「再造一缸」重設流程。"
         ),
         ComponentItem(
             id: "uikit.uitextfield",
@@ -108,7 +108,7 @@ enum ComponentCatalog {
         ComponentItem(
             id: "uikit.uidatepicker",
             name: "UIDatePicker",
-            usage: "開缸日與時間（compact 樣式），最早 1 小時後、最晚 30 天內。"
+            usage: "創建魚缸日與時間（compact 樣式），最早 1 小時後、最晚 30 天內。"
         ),
         ComponentItem(
             id: "uikit.uitextview",
@@ -118,12 +118,12 @@ enum ComponentCatalog {
         ComponentItem(
             id: "uikit.uistepper",
             name: "UIStepper",
-            usage: "魚隻數量 1–24 尾，旁邊同步顯示尾數；超過容量時分數下降並在開缸時提醒。"
+            usage: "魚隻數量 1–24 尾，旁邊同步顯示尾數；超過容量時分數下降並在創建魚缸時提醒。"
         ),
         ComponentItem(
             id: "uikit.uialertcontroller",
             name: "UIAlertController",
-            usage: "魚太多、水質／氧氣／舒適度不足、開缸確認與開缸成功等提示。"
+            usage: "魚太多、水質／氧氣／舒適度不足、創建魚缸確認與創建魚缸成功等提示。"
         ),
         ComponentItem(
             id: "uikit.pulldownbutton",

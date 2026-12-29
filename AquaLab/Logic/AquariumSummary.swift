@@ -58,7 +58,7 @@ enum AquariumSummary {
         lines.append("尺寸：\(draft.tankSize.title)（\(draft.tankSize.capacity) 空間單位）｜主題：\(draft.theme.title)")
         lines.append("魚種：\(draft.species.title) × \(draft.fishCount)（空間使用 \(EcologyEngine.percentText(report.loadRatio))）")
         lines.append("環境：水溫 \(EcologyEngine.temperatureText(draft.waterTemperature))・LED 亮度 \(Int(draft.lightBrightness))%・\(draft.equipmentText)")
-        lines.append("開缸日：\(dateTimeText(for: draft.setupDate, now: now, calendar: calendar))")
+        lines.append("創建魚缸日：\(dateTimeText(for: draft.setupDate, now: now, calendar: calendar))")
         lines.append("換水／保養日：\(maintenanceText(for: draft, calendar: calendar))")
         lines.append("背景照片：\(draft.hasPhotoBackdrop ? "有" : "無")")
         if !draft.trimmedNote.isEmpty {
@@ -69,25 +69,25 @@ enum AquariumSummary {
         return lines.joined(separator: "\n")
     }
 
-    /// 開缸前確認 alert 的內容。
+    /// 創建魚缸前確認 alert 的內容。
     static func confirmationMessage(for draft: AquariumDraft, report: EcologyReport, now: Date = Date(), calendar: Calendar = .current) -> String {
         var lines: [String] = []
         lines.append("🐠 \(draft.trimmedName)")
         lines.append("\(draft.tankSize.title)・\(draft.theme.title)・\(draft.species.title) × \(draft.fishCount)")
         lines.append("空間使用：\(EcologyEngine.percentText(report.loadRatio))（上限 \(report.maxFishCount) 尾）")
-        lines.append("開缸日：\(dateTimeText(for: draft.setupDate, now: now, calendar: calendar))")
+        lines.append("創建魚缸日：\(dateTimeText(for: draft.setupDate, now: now, calendar: calendar))")
         lines.append("換水／保養日：\(maintenanceText(for: draft, calendar: calendar))")
         lines.append("生態評分：\(scoreText(for: report))")
         lines.append(metersText(for: report))
         return lines.joined(separator: "\n")
     }
 
-    /// 開缸成功 alert 的內容（tanks 是含這座魚缸的累計開缸數）。
+    /// 創建魚缸成功 alert 的內容（tanks 是含這座魚缸的累計創建魚缸數）。
     static func successMessage(for record: AquariumRecord, tanks: Int, now: Date = Date(), calendar: Calendar = .current) -> String {
         var lines: [String] = []
-        lines.append("「\(record.tankName)」開缸成功！🎉")
+        lines.append("「\(record.tankName)」創建魚缸成功！🎉")
         lines.append("\(record.layoutText)・\(record.residentsText)")
-        lines.append("開缸日：\(dateTimeText(for: record.setupDate, now: now, calendar: calendar))")
+        lines.append("創建魚缸日：\(dateTimeText(for: record.setupDate, now: now, calendar: calendar))")
         lines.append("換水／保養日：\(maintenanceText(for: record.maintenanceDates, calendar: calendar))")
         lines.append("生態評分：\(record.score) 分（\(EcologyEngine.starText(record.stars))）")
         lines.append("氧氣 \(record.oxygen)・水質 \(record.waterQuality)・舒適度 \(record.comfort)")

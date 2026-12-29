@@ -1,0 +1,636 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		03CCD6CA3C60AC78DF6E8F21 /* AquariumStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDF8662FE148A783747303C7 /* AquariumStoreTests.swift */; };
+		16E96D67D5394DD9457AED95 /* AquariumCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B86DA8ABCCA72E3E390D5FF /* AquariumCatalogTests.swift */; };
+		17E2CDB2AF217EF418CFCD90 /* EcologyEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EE0E82ABECF27829066ED92 /* EcologyEngineTests.swift */; };
+		1E70F71C374DE88F67CCB973 /* AquariumSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3FAC7EF06BCBDC2D1D55D3 /* AquariumSummary.swift */; };
+		2D456EDC1F296ABE99F86E76 /* toggle.wav in Resources */ = {isa = PBXBuildFile; fileRef = F653213F37A882BFE79AE582 /* toggle.wav */; };
+		304D42B40D82C3F85F356258 /* splash.wav in Resources */ = {isa = PBXBuildFile; fileRef = C75E10A006CE928267177434 /* splash.wav */; };
+		31641DF36CEBD3CD99758AE0 /* feed.wav in Resources */ = {isa = PBXBuildFile; fileRef = 4E539C900B07C60CAEBD9BB2 /* feed.wav */; };
+		31D0C4B73477458370373450 /* tap.wav in Resources */ = {isa = PBXBuildFile; fileRef = 831DE9E5EA2C14A2CC067FF4 /* tap.wav */; };
+		35898236E1A94C218CD8AC0C /* BuildView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2D07BE0CB5D7DBD7E66A9D5 /* BuildView.swift */; };
+		36B62CAB21FAF1F25D269D2C /* TankView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3AA9010F89765EBB79BEE1B /* TankView.swift */; };
+		44080A9022B79A8BEC2BDE90 /* error.wav in Resources */ = {isa = PBXBuildFile; fileRef = F015336AB7CD7F127853684D /* error.wav */; };
+		44A278B94B71CB88B89BB6ED /* UIKitQuickView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C3C24FC3019C1050A8FB138 /* UIKitQuickView.swift */; };
+		47FF40B82174F25CEB252222 /* tick.wav in Resources */ = {isa = PBXBuildFile; fileRef = 803DA8E8E94944014FDF6B15 /* tick.wav */; };
+		5D1A116FE5219975E9D7172D /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D75FE62F38A5ECEA44D782E /* RootView.swift */; };
+		63F00EFE5DBE77F153147A72 /* Aquarium.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A12FF914D5489DFF9EAF391 /* Aquarium.swift */; };
+		6783C21C698B85ABE10ABF14 /* UIKitAquariumViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96059B1D36E01ADCEDDB8840 /* UIKitAquariumViewController.swift */; };
+		6FBEBCB4F6CC3FD34C040F5A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DE6E2F6381E87BF4B0815D68 /* Assets.xcassets */; };
+		7CC82718EDC54EAE5149D862 /* bubble.wav in Resources */ = {isa = PBXBuildFile; fileRef = 33E38F5DAF710F10BC4F7C04 /* bubble.wav */; };
+		8128E77FE0FA7BB31B1B6BAE /* AquariumCollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6F8958843A74C34BCE5B85C /* AquariumCollectionView.swift */; };
+		8DFE668FBF4F4CB01A6B0AB0 /* pick.wav in Resources */ = {isa = PBXBuildFile; fileRef = 30B19BC4A73FC33F15C06701 /* pick.wav */; };
+		9182EE34ECB7EAF0A5CDEA49 /* ScapeRandomizerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99C9B552C5CD1A43A11BCF6F /* ScapeRandomizerTests.swift */; };
+		99734DBE8BF86CD0609C541D /* AquariumValidatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55F9BDD0FC69CFF18F27896A /* AquariumValidatorTests.swift */; };
+		9E3DEE7707D3B32007D2DEB1 /* EcologyEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12596B5F63A20F7DFD5483CD /* EcologyEngine.swift */; };
+		9EB3F168F0E926EECAB20DF2 /* DemoLaunch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81E2D76DDA353645AC631A63 /* DemoLaunch.swift */; };
+		A66E3423DB068FEF265415EA /* ComponentCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1B70838FB79D9D945E4FF73 /* ComponentCatalog.swift */; };
+		C29927F0F1AAE7A158D86CB5 /* SectionCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A10CC70D9362DFA881C40F /* SectionCard.swift */; };
+		D0995379A48F53404E737717 /* ScapeRandomizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0A4D600C9D1E9F0E8B5A01 /* ScapeRandomizer.swift */; };
+		D47814BBF6D3D068BA5B6095 /* AquaLabApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24C9C9299B9B3DB07B0924E6 /* AquaLabApp.swift */; };
+		D66CD3091EF67CBA2D0109CB /* PhotoStickerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 021C56585223563620BD8E02 /* PhotoStickerTests.swift */; };
+		D91A6CA24CFB42CBB1E388DC /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88F96B1A2027F168E88F9742 /* Theme.swift */; };
+		DFDC7BFCEAF85414807B5BDA /* PhotoSticker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78D8283F1C9C8D01A3B8DF0B /* PhotoSticker.swift */; };
+		E21378198D934D29D9F55EB6 /* SoundPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5DD4961B58488C5329AB7DF /* SoundPlayer.swift */; };
+		E615247585A41B1217BEFDE6 /* AquariumValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = D783E03A4F1BD7B66C8EF5AE /* AquariumValidator.swift */; };
+		F0FEDF0709D96F67705DF61C /* success.wav in Resources */ = {isa = PBXBuildFile; fileRef = 670BAA83451CC1E9A3E2AEBE /* success.wav */; };
+		F62749A10EA735A5C6965D16 /* AquariumSummaryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE489214D78560D0146CDB5D /* AquariumSummaryTests.swift */; };
+		F8E567FB72173DDEBEE49234 /* AquariumStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 184AC644715B6195B2B15DF6 /* AquariumStore.swift */; };
+		FBDCB428A176D17B201F4A47 /* ComponentChecklistView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A89007310A3FD49E040FA3E /* ComponentChecklistView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		193D0A8035DE97CF1A3652FD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E3435DDA2687639586BF0B70;
+			remoteInfo = AquaLab;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		021C56585223563620BD8E02 /* PhotoStickerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoStickerTests.swift; sourceTree = "<group>"; };
+		12596B5F63A20F7DFD5483CD /* EcologyEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EcologyEngine.swift; sourceTree = "<group>"; };
+		184AC644715B6195B2B15DF6 /* AquariumStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AquariumStore.swift; sourceTree = "<group>"; };
+		1A0A4D600C9D1E9F0E8B5A01 /* ScapeRandomizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScapeRandomizer.swift; sourceTree = "<group>"; };
+		24C9C9299B9B3DB07B0924E6 /* AquaLabApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AquaLabApp.swift; sourceTree = "<group>"; };
+		30B19BC4A73FC33F15C06701 /* pick.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = pick.wav; sourceTree = "<group>"; };
+		33E38F5DAF710F10BC4F7C04 /* bubble.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = bubble.wav; sourceTree = "<group>"; };
+		4D75FE62F38A5ECEA44D782E /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		4E539C900B07C60CAEBD9BB2 /* feed.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = feed.wav; sourceTree = "<group>"; };
+		55F9BDD0FC69CFF18F27896A /* AquariumValidatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AquariumValidatorTests.swift; sourceTree = "<group>"; };
+		5B86DA8ABCCA72E3E390D5FF /* AquariumCatalogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AquariumCatalogTests.swift; sourceTree = "<group>"; };
+		5EE0E82ABECF27829066ED92 /* EcologyEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EcologyEngineTests.swift; sourceTree = "<group>"; };
+		670BAA83451CC1E9A3E2AEBE /* success.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = success.wav; sourceTree = "<group>"; };
+		6A89007310A3FD49E040FA3E /* ComponentChecklistView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComponentChecklistView.swift; sourceTree = "<group>"; };
+		6C3C24FC3019C1050A8FB138 /* UIKitQuickView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIKitQuickView.swift; sourceTree = "<group>"; };
+		78D8283F1C9C8D01A3B8DF0B /* PhotoSticker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoSticker.swift; sourceTree = "<group>"; };
+		803DA8E8E94944014FDF6B15 /* tick.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = tick.wav; sourceTree = "<group>"; };
+		81E2D76DDA353645AC631A63 /* DemoLaunch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoLaunch.swift; sourceTree = "<group>"; };
+		831DE9E5EA2C14A2CC067FF4 /* tap.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = tap.wav; sourceTree = "<group>"; };
+		88F96B1A2027F168E88F9742 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		8A12FF914D5489DFF9EAF391 /* Aquarium.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Aquarium.swift; sourceTree = "<group>"; };
+		96059B1D36E01ADCEDDB8840 /* UIKitAquariumViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIKitAquariumViewController.swift; sourceTree = "<group>"; };
+		99C9B552C5CD1A43A11BCF6F /* ScapeRandomizerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScapeRandomizerTests.swift; sourceTree = "<group>"; };
+		A0A10CC70D9362DFA881C40F /* SectionCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionCard.swift; sourceTree = "<group>"; };
+		A5DD4961B58488C5329AB7DF /* SoundPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundPlayer.swift; sourceTree = "<group>"; };
+		C1B70838FB79D9D945E4FF73 /* ComponentCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComponentCatalog.swift; sourceTree = "<group>"; };
+		C6F8958843A74C34BCE5B85C /* AquariumCollectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AquariumCollectionView.swift; sourceTree = "<group>"; };
+		C75E10A006CE928267177434 /* splash.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = splash.wav; sourceTree = "<group>"; };
+		CE489214D78560D0146CDB5D /* AquariumSummaryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AquariumSummaryTests.swift; sourceTree = "<group>"; };
+		D783E03A4F1BD7B66C8EF5AE /* AquariumValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AquariumValidator.swift; sourceTree = "<group>"; };
+		DDF8662FE148A783747303C7 /* AquariumStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AquariumStoreTests.swift; sourceTree = "<group>"; };
+		DE6E2F6381E87BF4B0815D68 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		EC3FAC7EF06BCBDC2D1D55D3 /* AquariumSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AquariumSummary.swift; sourceTree = "<group>"; };
+		F015336AB7CD7F127853684D /* error.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = error.wav; sourceTree = "<group>"; };
+		F2D07BE0CB5D7DBD7E66A9D5 /* BuildView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuildView.swift; sourceTree = "<group>"; };
+		F3AA9010F89765EBB79BEE1B /* TankView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TankView.swift; sourceTree = "<group>"; };
+		F653213F37A882BFE79AE582 /* toggle.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = toggle.wav; sourceTree = "<group>"; };
+		84337AD8D27FCD69AF2C4FC2 /* AquaLab.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AquaLab.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DFDED23FA58339F9273F6C84 /* AquaLabTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AquaLabTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		A1C86A29E589D48EC70B6A32 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				8A12FF914D5489DFF9EAF391 /* Aquarium.swift */,
+				C1B70838FB79D9D945E4FF73 /* ComponentCatalog.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		9D77D40EA5EFC72D05189E57 /* Logic */ = {
+			isa = PBXGroup;
+			children = (
+				EC3FAC7EF06BCBDC2D1D55D3 /* AquariumSummary.swift */,
+				D783E03A4F1BD7B66C8EF5AE /* AquariumValidator.swift */,
+				12596B5F63A20F7DFD5483CD /* EcologyEngine.swift */,
+				1A0A4D600C9D1E9F0E8B5A01 /* ScapeRandomizer.swift */,
+			);
+			path = Logic;
+			sourceTree = "<group>";
+		};
+		EE2E685605CC6567789FCEB4 /* State */ = {
+			isa = PBXGroup;
+			children = (
+				184AC644715B6195B2B15DF6 /* AquariumStore.swift */,
+			);
+			path = State;
+			sourceTree = "<group>";
+		};
+		609874F33224C0C09F1FEE42 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A5DD4961B58488C5329AB7DF /* SoundPlayer.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		38DF21AEF4612506D6BE5CBE /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				C6F8958843A74C34BCE5B85C /* AquariumCollectionView.swift */,
+				F2D07BE0CB5D7DBD7E66A9D5 /* BuildView.swift */,
+				6A89007310A3FD49E040FA3E /* ComponentChecklistView.swift */,
+				4D75FE62F38A5ECEA44D782E /* RootView.swift */,
+				A0A10CC70D9362DFA881C40F /* SectionCard.swift */,
+				F3AA9010F89765EBB79BEE1B /* TankView.swift */,
+				96059B1D36E01ADCEDDB8840 /* UIKitAquariumViewController.swift */,
+				6C3C24FC3019C1050A8FB138 /* UIKitQuickView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		F7ED0AE08FBB92027261B793 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				81E2D76DDA353645AC631A63 /* DemoLaunch.swift */,
+				78D8283F1C9C8D01A3B8DF0B /* PhotoSticker.swift */,
+				88F96B1A2027F168E88F9742 /* Theme.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		887A6F90336FF23D95C3914B /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				DE6E2F6381E87BF4B0815D68 /* Assets.xcassets */,
+				33E38F5DAF710F10BC4F7C04 /* bubble.wav */,
+				F015336AB7CD7F127853684D /* error.wav */,
+				4E539C900B07C60CAEBD9BB2 /* feed.wav */,
+				30B19BC4A73FC33F15C06701 /* pick.wav */,
+				C75E10A006CE928267177434 /* splash.wav */,
+				670BAA83451CC1E9A3E2AEBE /* success.wav */,
+				831DE9E5EA2C14A2CC067FF4 /* tap.wav */,
+				803DA8E8E94944014FDF6B15 /* tick.wav */,
+				F653213F37A882BFE79AE582 /* toggle.wav */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		82CF2A43A7100F086D7FCFDD /* AquaLab */ = {
+			isa = PBXGroup;
+			children = (
+				A1C86A29E589D48EC70B6A32 /* Models */,
+				9D77D40EA5EFC72D05189E57 /* Logic */,
+				EE2E685605CC6567789FCEB4 /* State */,
+				609874F33224C0C09F1FEE42 /* Services */,
+				38DF21AEF4612506D6BE5CBE /* Views */,
+				F7ED0AE08FBB92027261B793 /* Support */,
+				887A6F90336FF23D95C3914B /* Resources */,
+				24C9C9299B9B3DB07B0924E6 /* AquaLabApp.swift */,
+			);
+			path = AquaLab;
+			sourceTree = "<group>";
+		};
+		A0937472EE5878FA82CB0F7E /* AquaLabTests */ = {
+			isa = PBXGroup;
+			children = (
+				5B86DA8ABCCA72E3E390D5FF /* AquariumCatalogTests.swift */,
+				DDF8662FE148A783747303C7 /* AquariumStoreTests.swift */,
+				CE489214D78560D0146CDB5D /* AquariumSummaryTests.swift */,
+				55F9BDD0FC69CFF18F27896A /* AquariumValidatorTests.swift */,
+				5EE0E82ABECF27829066ED92 /* EcologyEngineTests.swift */,
+				021C56585223563620BD8E02 /* PhotoStickerTests.swift */,
+				99C9B552C5CD1A43A11BCF6F /* ScapeRandomizerTests.swift */,
+			);
+			path = AquaLabTests;
+			sourceTree = "<group>";
+		};
+		547D009064F7C3F13BEF3460 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				84337AD8D27FCD69AF2C4FC2 /* AquaLab.app */,
+				DFDED23FA58339F9273F6C84 /* AquaLabTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		518DA81DB9B99529C0C0AEBE = {
+			isa = PBXGroup;
+			children = (
+				82CF2A43A7100F086D7FCFDD /* AquaLab */,
+				A0937472EE5878FA82CB0F7E /* AquaLabTests */,
+				547D009064F7C3F13BEF3460 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E3435DDA2687639586BF0B70 /* AquaLab */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5505F9AF814A7F0992DE2402 /* Build configuration list for PBXNativeTarget "AquaLab" */;
+			buildPhases = (
+				4821909E9BF9E73E471FEA84 /* Sources */,
+				F667297ED3AB90EAC07798D4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AquaLab;
+			packageProductDependencies = (
+			);
+			productName = AquaLab;
+			productReference = 84337AD8D27FCD69AF2C4FC2 /* AquaLab.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A700229C3AC2DAE057FE5B27 /* AquaLabTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9B28569972ABC6047BF58B22 /* Build configuration list for PBXNativeTarget "AquaLabTests" */;
+			buildPhases = (
+				D3B6D4B6799995BE6A7BCB75 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5A0AB56B64A077C4F9DAD608 /* PBXTargetDependency */,
+			);
+			name = AquaLabTests;
+			packageProductDependencies = (
+			);
+			productName = AquaLabTests;
+			productReference = DFDED23FA58339F9273F6C84 /* AquaLabTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					E3435DDA2687639586BF0B70 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					A700229C3AC2DAE057FE5B27 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 7EF2517A8FE63F4681EC5EEA /* Build configuration list for PBXProject "AquaLab" */;
+			developmentRegion = "zh-Hant";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				"zh-Hant",
+			);
+			mainGroup = 518DA81DB9B99529C0C0AEBE;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 547D009064F7C3F13BEF3460 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E3435DDA2687639586BF0B70 /* AquaLab */,
+				A700229C3AC2DAE057FE5B27 /* AquaLabTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F667297ED3AB90EAC07798D4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6FBEBCB4F6CC3FD34C040F5A /* Assets.xcassets in Resources */,
+				7CC82718EDC54EAE5149D862 /* bubble.wav in Resources */,
+				44080A9022B79A8BEC2BDE90 /* error.wav in Resources */,
+				31641DF36CEBD3CD99758AE0 /* feed.wav in Resources */,
+				8DFE668FBF4F4CB01A6B0AB0 /* pick.wav in Resources */,
+				304D42B40D82C3F85F356258 /* splash.wav in Resources */,
+				F0FEDF0709D96F67705DF61C /* success.wav in Resources */,
+				31D0C4B73477458370373450 /* tap.wav in Resources */,
+				47FF40B82174F25CEB252222 /* tick.wav in Resources */,
+				2D456EDC1F296ABE99F86E76 /* toggle.wav in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D3B6D4B6799995BE6A7BCB75 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				16E96D67D5394DD9457AED95 /* AquariumCatalogTests.swift in Sources */,
+				03CCD6CA3C60AC78DF6E8F21 /* AquariumStoreTests.swift in Sources */,
+				F62749A10EA735A5C6965D16 /* AquariumSummaryTests.swift in Sources */,
+				99734DBE8BF86CD0609C541D /* AquariumValidatorTests.swift in Sources */,
+				17E2CDB2AF217EF418CFCD90 /* EcologyEngineTests.swift in Sources */,
+				D66CD3091EF67CBA2D0109CB /* PhotoStickerTests.swift in Sources */,
+				9182EE34ECB7EAF0A5CDEA49 /* ScapeRandomizerTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4821909E9BF9E73E471FEA84 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				63F00EFE5DBE77F153147A72 /* Aquarium.swift in Sources */,
+				A66E3423DB068FEF265415EA /* ComponentCatalog.swift in Sources */,
+				1E70F71C374DE88F67CCB973 /* AquariumSummary.swift in Sources */,
+				E615247585A41B1217BEFDE6 /* AquariumValidator.swift in Sources */,
+				9E3DEE7707D3B32007D2DEB1 /* EcologyEngine.swift in Sources */,
+				D0995379A48F53404E737717 /* ScapeRandomizer.swift in Sources */,
+				F8E567FB72173DDEBEE49234 /* AquariumStore.swift in Sources */,
+				E21378198D934D29D9F55EB6 /* SoundPlayer.swift in Sources */,
+				8128E77FE0FA7BB31B1B6BAE /* AquariumCollectionView.swift in Sources */,
+				35898236E1A94C218CD8AC0C /* BuildView.swift in Sources */,
+				FBDCB428A176D17B201F4A47 /* ComponentChecklistView.swift in Sources */,
+				5D1A116FE5219975E9D7172D /* RootView.swift in Sources */,
+				C29927F0F1AAE7A158D86CB5 /* SectionCard.swift in Sources */,
+				36B62CAB21FAF1F25D269D2C /* TankView.swift in Sources */,
+				6783C21C698B85ABE10ABF14 /* UIKitAquariumViewController.swift in Sources */,
+				44A278B94B71CB88B89BB6ED /* UIKitQuickView.swift in Sources */,
+				9EB3F168F0E926EECAB20DF2 /* DemoLaunch.swift in Sources */,
+				DFDC7BFCEAF85414807B5BDA /* PhotoSticker.swift in Sources */,
+				D91A6CA24CFB42CBB1E388DC /* Theme.swift in Sources */,
+				D47814BBF6D3D068BA5B6095 /* AquaLabApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5A0AB56B64A077C4F9DAD608 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E3435DDA2687639586BF0B70 /* AquaLab */;
+			targetProxy = 193D0A8035DE97CF1A3652FD /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		C19BB360D63F1BA9F02BAB59 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		88A29AB70C762FCDF6D9A1D3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				DEBUG_INFORMATION_FORMAT = dwarf-with-dsym;
+				ENABLE_NS_ASSERTIONS = NO;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		91B8F6FB95707A0AB87A87F1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = AquaLab;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wcrae.AquaLab;
+				PRODUCT_NAME = AquaLab;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		BB071F776B40F4837F61A6A3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = AquaLab;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wcrae.AquaLab;
+				PRODUCT_NAME = AquaLab;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		58F04E6CEF79D04D48A072E5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wcrae.AquaLabTests;
+				PRODUCT_NAME = AquaLabTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AquaLab.app/AquaLab";
+			};
+			name = Debug;
+		};
+		8BEF7D6F48ABC8DA506281C2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wcrae.AquaLabTests;
+				PRODUCT_NAME = AquaLabTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AquaLab.app/AquaLab";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5505F9AF814A7F0992DE2402 /* Build configuration list for PBXNativeTarget "AquaLab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				91B8F6FB95707A0AB87A87F1 /* Debug */,
+				BB071F776B40F4837F61A6A3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7EF2517A8FE63F4681EC5EEA /* Build configuration list for PBXProject "AquaLab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C19BB360D63F1BA9F02BAB59 /* Debug */,
+				88A29AB70C762FCDF6D9A1D3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9B28569972ABC6047BF58B22 /* Build configuration list for PBXNativeTarget "AquaLabTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				58F04E6CEF79D04D48A072E5 /* Debug */,
+				8BEF7D6F48ABC8DA506281C2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}
